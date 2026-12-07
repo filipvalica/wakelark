@@ -11,6 +11,7 @@ You must run your own server. Wakelark has none. Use `server/` in this repo with
 ## What it does
 
 - **Wake word, then conversation.** Say the wake phrase, talk, and hear the reply in your earbuds.
+- **Your assistant's name.** The assistant is called Isaac by default, so the wake phrase is "Hey Isaac". Change the name in Settings, Assistant & server (or during setup) and the wake phrase follows: "Hey <name>". "Hey Isaac" was tuned on real recordings, so a new name can wake less reliably at first; the wake test in Settings shows how well it works.
 - **Waits for you to finish.** Waits a moment after you stop talking before it sends (adjustable under Settings, Conversation). "Over over" sends at once.
 - **Spoken status cues** ("Listening", "Thinking") or tones, your choice.
 - **Photos.** Attach or share a photo, then ask about it by voice.

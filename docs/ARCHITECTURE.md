@@ -45,8 +45,8 @@ Wakelark splits a voice assistant in two. Everything to do with sound runs on th
 | `screenshot/` | Screenshots through the accessibility service; `ScreenshotRunner` is "take a screenshot" by voice. |
 | `setup/` | Guided setup and just-in-time permissions (`PermissionAsk`). |
 | `state/` | The phone-state document sent to the server. |
-| `testmark/` | Test hooks for the desk test rig, which is not in this repository yet. |
-| `testmode/` | Test hooks for the desk test rig, which is not in this repository yet. |
+| `testmark/` | Test hooks for the desk test rig, a private rig that is not part of this repository. |
+| `testmode/` | Test hooks for the desk test rig, a private rig that is not part of this repository. |
 | `util/` | Log buffer and logger, pending photo attachments, build label. |
 | `volume/` | Volume by voice. |
 
