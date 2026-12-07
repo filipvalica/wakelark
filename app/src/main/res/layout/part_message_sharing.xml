@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Share incoming messages with the assistant", in Settings and in the guided setup's texts
+     step: one copy so the three choices and their one-line explanations never drift apart
+     (2026-10-29). Handled by settings/MessageSharingChange.kt. -->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/label_share_messages"
+        android:textSize="14sp"
+        android:textColor="?android:attr/textColorPrimary" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/label_share_messages_summary"
+        android:textSize="12sp"
+        android:textColor="?android:attr/textColorSecondary" />
+    <RadioGroup
+        android:id="@+id/radio_share_messages"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:orientation="vertical">
+        <RadioButton
+            android:id="@+id/radio_share_off"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/share_messages_off" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp"
+            android:text="@string/share_messages_off_summary"
+            android:textSize="12sp"
+            android:textColor="?android:attr/textColorSecondary" />
+        <RadioButton
+            android:id="@+id/radio_share_ask"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/share_messages_ask" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp"
+            android:text="@string/share_messages_ask_summary"
+            android:textSize="12sp"
+            android:textColor="?android:attr/textColorSecondary" />
+        <RadioButton
+            android:id="@+id/radio_share_always"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/share_messages_always" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp"
+            android:text="@string/share_messages_always_summary"
+            android:textSize="12sp"
+            android:textColor="?android:attr/textColorSecondary" />
+    </RadioGroup>
+</merge>

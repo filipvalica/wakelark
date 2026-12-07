@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accent-tinted surfaces: the empty-state circle, the message box, the idle voice-mode pill. Set per accent in themes.xml. -->
+    <attr name="accentSurface" format="color" />
+    <attr name="accentInputSurface" format="color" />
+    <attr name="accentPillSurface" format="color" />
+    <!-- Settings rows (settings/SwitchRow.kt, SliderRow.kt). Own names: "title" is already taken by the toolbar. -->
+    <declare-styleable name="SwitchRow">
+        <attr name="rowTitle" format="string" />
+        <attr name="rowSummary" format="string" />
+        <!-- The longer explanation behind the (i) button; the button shows only when this is set (settings/InfoButton.kt). -->
+        <attr name="rowInfo" format="string" />
+    </declare-styleable>
+    <declare-styleable name="SliderRow">
+        <attr name="rowTitle" />
+        <attr name="rowSummary" />
+        <attr name="rowInfo" />
+        <attr name="sliderFrom" format="float" />
+        <attr name="sliderTo" format="float" />
+        <attr name="sliderStep" format="float" />
+        <attr name="sliderValue" format="float" />
+    </declare-styleable>
+    <!-- A heading for a choice made with radio buttons, with the same optional (i) (settings/SettingHeading.kt). -->
+    <declare-styleable name="SettingHeading">
+        <attr name="rowTitle" />
+        <attr name="rowInfo" />
+    </declare-styleable>
+</resources>

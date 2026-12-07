@@ -1,0 +1,281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingBottom="24dp">
+    <app.wakelark.settings.SettingHeading
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/patience_title"
+        app:rowInfo="@string/patience_info" />
+    <RadioGroup
+        android:id="@+id/radio_patience"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <RadioButton
+            android:id="@+id/radio_patience_quick"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <TextView
+            android:id="@+id/tv_patience_quick"
+            style="@style/Settings.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp" />
+        <RadioButton
+            android:id="@+id/radio_patience_normal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <TextView
+            android:id="@+id/tv_patience_normal"
+            style="@style/Settings.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp" />
+        <RadioButton
+            android:id="@+id/radio_patience_relaxed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+        <TextView
+            android:id="@+id/tv_patience_relaxed"
+            style="@style/Settings.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp" />
+        <RadioButton
+            android:id="@+id/radio_patience_custom"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            android:text="@string/patience_custom" />
+        <TextView
+            android:id="@+id/tv_patience_custom"
+            style="@style/Settings.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp"
+            android:visibility="gone" />
+    </RadioGroup>
+    <app.wakelark.settings.SettingHeading
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/settings_head_interrupting"
+        app:rowInfo="@string/interrupt_info" />
+    <RadioGroup
+        android:id="@+id/radio_interrupt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <RadioButton
+            android:id="@+id/radio_interrupt_auto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/interrupt_auto" />
+        <TextView
+            style="@style/Settings.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp"
+            android:text="@string/interrupt_auto_summary" />
+        <RadioButton
+            android:id="@+id/radio_interrupt_talk"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/interrupt_talk" />
+        <TextView
+            style="@style/Settings.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp"
+            android:text="@string/interrupt_talk_summary" />
+        <RadioButton
+            android:id="@+id/radio_interrupt_wake"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/interrupt_wake" />
+        <TextView
+            style="@style/Settings.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp"
+            android:text="@string/interrupt_wake_summary" />
+        <RadioButton
+            android:id="@+id/radio_interrupt_off"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/interrupt_off" />
+        <TextView
+            style="@style/Settings.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp"
+            android:text="@string/interrupt_off_summary" />
+    </RadioGroup>
+    <TextView
+        android:id="@+id/tv_interrupt_needs"
+        style="@style/Settings.Note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:text="@string/interrupt_needs_listener"
+        android:visibility="gone" />
+    <app.wakelark.settings.SwitchRow
+        android:id="@+id/switch_keep_listening"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/label_keep_listening"
+        app:rowSummary="@string/label_keep_listening_summary" />
+    <TextView
+        style="@style/Settings.Heading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:tag="heading"
+        android:text="@string/settings_head_names" />
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        android:hint="@string/hint_word_fixes">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/input_word_fixes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textMultiLine|textCapWords|textNoSuggestions"
+            android:gravity="top"
+            android:minLines="3" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <TextView
+        style="@style/Settings.Note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:text="@string/label_word_fixes_help" />
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:hint="@string/hint_calendar_exclude">
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/input_calendar_exclude"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="text|textNoSuggestions"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <TextView
+        style="@style/Settings.Note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:text="@string/label_calendar_exclude_help" />
+    <LinearLayout
+        android:id="@+id/adv_listening_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:background="?attr/selectableItemBackground"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:minHeight="56dp"
+        android:orientation="horizontal">
+        <TextView
+            style="@style/Settings.Heading"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:paddingTop="0dp"
+            android:paddingBottom="0dp"
+            android:tag="heading"
+            android:text="@string/settings_head_advanced" />
+        <ImageView
+            android:id="@+id/adv_listening_arrow"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_set_expand_more"
+            app:tint="?android:attr/textColorSecondary" />
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/adv_listening_body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+    <app.wakelark.settings.SliderRow
+        android:id="@+id/row_silence"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/slider_title_reply_window"
+        app:rowSummary="@string/slider_summary_reply_window"
+        app:sliderFrom="5"
+        app:sliderTo="30"
+        app:sliderStep="5"
+        app:sliderValue="15" />
+    <app.wakelark.settings.SliderRow
+        android:id="@+id/row_send_wait"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/slider_title_send_delay"
+        app:rowSummary="@string/slider_summary_send_delay"
+        app:sliderFrom="0.5"
+        app:sliderTo="5.0"
+        app:sliderStep="0.5"
+        app:sliderValue="2.5" />
+    <app.wakelark.settings.SliderRow
+        android:id="@+id/row_answer_pause"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/slider_title_mid_answer_pause"
+        app:rowSummary="@string/slider_summary_mid_answer_pause"
+        app:sliderFrom="1.0"
+        app:sliderTo="4.0"
+        app:sliderStep="0.1"
+        app:sliderValue="2.5" />
+    <app.wakelark.settings.SliderRow
+        android:id="@+id/row_held_reply"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/slider_title_held_reply"
+        app:rowSummary="@string/slider_summary_held_reply"
+        app:sliderFrom="5"
+        app:sliderTo="60"
+        app:sliderStep="5"
+        app:sliderValue="15" />
+    <app.wakelark.settings.SliderRow
+        android:id="@+id/row_sleep_timer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/slider_title_sleep_timer"
+        app:rowSummary="@string/slider_summary_sleep_timer"
+        app:sliderFrom="15"
+        app:sliderTo="1440"
+        app:sliderStep="15"
+        app:sliderValue="60" />
+    <app.wakelark.settings.SliderRow
+        android:id="@+id/row_keep_listening"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/slider_title_keep_listening"
+        app:rowSummary="@string/slider_summary_keep_listening"
+        app:sliderFrom="3"
+        app:sliderTo="20"
+        app:sliderStep="1"
+        app:sliderValue="8" />
+    </LinearLayout>
+</LinearLayout>

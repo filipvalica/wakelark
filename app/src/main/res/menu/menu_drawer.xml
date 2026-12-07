@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The side drawer (ui/NavDrawer.kt): the app's screens, then Settings and Help. New session is a button at its foot. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:id="@+id/nav_screens" android:checkableBehavior="single">
+        <item android:id="@+id/nav_chat" android:icon="@drawable/ic_set_chat" android:title="@string/nav_chat" />
+        <item android:id="@+id/nav_alerts" android:icon="@drawable/ic_bell" android:title="@string/alerts_screen" />
+        <item android:id="@+id/nav_timers" android:icon="@drawable/ic_alarm_clock" android:title="@string/alarms_timers_title" />
+        <item android:id="@+id/nav_camera" android:icon="@drawable/ic_set_camera" android:title="@string/nav_camera" />
+        <item android:id="@+id/nav_skills" android:icon="@drawable/ic_set_tune" android:title="@string/skills_title" android:visible="false" />
+        <item android:id="@+id/nav_tasks" android:icon="@drawable/ic_set_check_circle" android:title="@string/tasks_title" android:visible="false" />
+    </group>
+    <group android:id="@+id/nav_more" android:checkableBehavior="single">
+        <item android:id="@+id/nav_settings" android:icon="@drawable/ic_set_tune" android:title="@string/settings" />
+        <item android:id="@+id/nav_help" android:icon="@drawable/ic_set_info" android:title="@string/nav_help" />
+    </group>
+</menu>

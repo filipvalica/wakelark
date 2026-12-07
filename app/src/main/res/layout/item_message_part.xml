@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A /part approval card in the chat (ui/ModelViewer.kt): the render, and View 3D when the server sent a viewer URL. -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="16dp"
+    android:layout_marginTop="4dp"
+    android:layout_marginBottom="4dp"
+    android:layout_marginEnd="64dp"
+    android:background="@drawable/bg_message_assistant"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <ImageView
+        android:id="@+id/ivPartRender"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:background="#22888888"
+        android:contentDescription="@string/part_render"
+        android:scaleType="fitCenter" />
+
+    <Button
+        android:id="@+id/btnPartView3d"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginTop="6dp"
+        android:text="@string/part_view_3d" />
+</LinearLayout>

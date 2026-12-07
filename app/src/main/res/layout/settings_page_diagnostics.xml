@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingBottom="24dp">
+    <TextView
+        style="@style/Settings.Heading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:tag="heading"
+        android:text="@string/settings_head_logging" />
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:hint="@string/label_log_detail">
+        <AutoCompleteTextView
+            android:id="@+id/dropdown_log_level"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="none"
+            android:focusable="false"
+            android:clickable="true"
+            android:cursorVisible="false" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <TextView
+        android:id="@+id/tv_diag_tts"
+        style="@style/Settings.Note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:text="@string/label_tts_placeholder" />
+    <TextView
+        style="@style/Settings.Heading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:tag="heading"
+        android:text="@string/settings_head_tests" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_test_mic"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="0dp"
+        android:text="@string/btn_test_mic" />
+    <TextView
+        android:id="@+id/tv_stt_test_result"
+        style="@style/Settings.Note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:text="@string/label_stt_test_result"
+        android:layout_marginTop="4dp" />
+    <SeekBar
+        android:id="@+id/audio_level_meter_mic"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:contentDescription="@string/label_audio_level"
+        android:enabled="false"
+        android:max="100"
+        android:progress="0"
+        android:progressDrawable="@android:drawable/progress_horizontal"
+        android:thumb="@null" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_test_stt_recognition"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/btn_test_stt_recognition" />
+    <TextView
+        android:id="@+id/tv_stt_diag_result"
+        style="@style/Settings.Note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:text="@string/label_stt_diag_result"
+        android:layout_marginTop="4dp" />
+    <TextView
+        style="@style/Settings.Heading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:tag="heading"
+        android:text="@string/settings_head_text_rules" />
+    <com.google.android.material.textfield.TextInputLayout
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
+        android:hint="@string/label_tts_substitution_mode">
+        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+            android:id="@+id/dropdown_tts_substitution_mode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="none"
+            android:focusable="false"
+            android:clickable="true"
+            android:cursorVisible="false" />
+    </com.google.android.material.textfield.TextInputLayout>
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/card_tts_preview"
+        style="@style/Widget.Material3.CardView.Filled"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+            <TextView
+                style="@style/Settings.Note"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/section_live_preview"
+                android:fontFamily="sans-serif-medium" />
+            <TextView
+                style="@style/Settings.Note"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/label_preview_before" />
+            <TextView
+                android:id="@+id/tv_preview_before"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:padding="8dp"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textIsSelectable="true"
+                android:textSize="11sp" />
+            <TextView
+                style="@style/Settings.Note"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/label_preview_after" />
+            <TextView
+                android:id="@+id/tv_preview_after"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:padding="8dp"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textIsSelectable="true"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <TextView
+        style="@style/Settings.Heading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:tag="heading"
+        android:text="@string/label_log_buffer" />
+    <TextView
+        android:id="@+id/tv_log_buffer"
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:background="?attr/colorSurfaceVariant"
+        android:fontFamily="monospace"
+        android:padding="12dp"
+        android:scrollbars="vertical"
+        android:text="@string/label_logs_when_enabled"
+        android:textColor="?android:attr/textColorPrimary"
+        android:textSize="12sp" />
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_copy_logs"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="@string/btn_copy_logs" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_export_logs"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1"
+            android:text="@string/btn_export_logs" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_clear_logs"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/btn_clear_logs" />
+    </LinearLayout>
+
+</LinearLayout>

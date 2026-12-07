@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingBottom="24dp">
+    <TextView
+        android:id="@+id/tv_privacy_summary"
+        style="@style/Settings.Note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:paddingBottom="8dp" />
+    <TextView
+        style="@style/Settings.Heading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:tag="heading"
+        android:text="@string/settings_head_privacy_sees" />
+    <app.wakelark.settings.SwitchRow
+        android:id="@+id/switch_tell_phone_actions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/label_tell_phone_actions"
+        app:rowSummary="@string/label_tell_phone_actions_summary" />
+    <app.wakelark.settings.SwitchRow
+        android:id="@+id/switch_share_alarms_timers"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/label_share_alarms_timers"
+        app:rowSummary="@string/label_share_alarms_timers_summary" />
+    <app.wakelark.settings.SwitchRow
+        android:id="@+id/switch_share_settings"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/label_share_settings"
+        app:rowSummary="@string/label_share_settings_summary" />
+    <app.wakelark.settings.SwitchRow
+        android:id="@+id/switch_share_contacts"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/label_share_contacts"
+        app:rowSummary="@string/label_share_contacts_summary" />
+    <TextView
+        style="@style/Settings.Heading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:tag="heading"
+        android:text="@string/settings_head_privacy_leaves" />
+    <include layout="@layout/part_message_sharing" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_clear_messages"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="0dp"
+        android:text="@string/btn_clear_messages" />
+    <TextView
+        style="@style/Settings.Note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:text="@string/btn_clear_messages_summary"
+        android:layout_marginTop="4dp" />
+    <app.wakelark.settings.SwitchRow
+        android:id="@+id/switch_wake_clips"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/label_wake_clips"
+        app:rowSummary="@string/label_wake_clips_summary"
+        app:rowInfo="@string/info_wake_clips" />
+    <include layout="@layout/part_location_mode" />
+    <app.wakelark.settings.SwitchRow
+        android:id="@+id/switch_camera_save_copy"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/label_camera_save_copy"
+        app:rowSummary="@string/label_camera_save_copy_summary" />
+    <app.wakelark.settings.SwitchRow
+        android:id="@+id/switch_diag_upload"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/label_diag_upload"
+        app:rowSummary="@string/label_diag_upload_summary" />
+</LinearLayout>

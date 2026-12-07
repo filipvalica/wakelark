@@ -1,0 +1,657 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app's own name is spelled in app_name; the exceptions are plain text that cannot take a
+         format argument: message_listener_label and screenshot_service_label (manifest labels),
+         the Pictures/Wakelark folder in label_camera_save_copy_summary, slider_summary_snooze and
+         alarms_timers_note (strings_alarms_v58.xml). Rename them with the app. -->
+    <string name="app_name">Wakelark</string>
+    <string name="message_listener_label">Wakelark: read and reply to messages</string>
+    <!-- "Isaac" in the strings below is the assistant's default name. The app swaps the whole word
+         for the name set in Settings at run time (settings/AssistantName, ui/AssistantNameUi);
+         "Wakelark", the app's name, is never swapped. -->
+    <string name="settings">Settings</string>
+    <string name="help">Help</string>
+
+    <string name="mic">Microphone</string>
+    <string name="send">Send</string>
+    <string name="expand">Expand</string>
+    <string name="collapse">Collapse</string>
+    <string name="voice_mode_toggle">Voice mode</string>
+    <string name="voice_mode_toggle_action_on">Turn voice mode on</string>
+    <string name="voice_mode_toggle_action_off">Turn voice mode off</string>
+    <string name="voice_mode_button_desc">Voice mode: %1$s. %2$s.</string>
+    <string name="voice_mode_off">Off</string>
+    <string name="test_mode_label">TEST</string>
+    <string name="test_mode_description">Test mode is on. A test rig is driving this phone.</string>
+    <string name="voice_mode_armed">Armed</string>
+    <string name="voice_mode_listen">Listening</string>
+    <string name="voice_mode_think">Thinking</string>
+    <string name="voice_mode_speak">Speaking</string>
+    <string name="voice_mode_error">Error</string>
+    <string name="voice_mode_status_armed">Voice mode is armed</string>
+    <string name="voice_mode_status_listening">Listening now</string>
+    <string name="voice_mode_status_thinking">Isaac is thinking</string>
+    <string name="voice_mode_status_speaking">Isaac is speaking</string>
+    <string name="voice_mode_status_error">Voice error</string>
+    <string name="voice_mode_snackbar_on">Voice mode is on</string>
+    <string name="voice_mode_snackbar_off">Voice mode is off. Audio capture has stopped.</string>
+    <string name="voice_mode_off_message">Voice mode is off</string>
+
+    <string name="voice_announcement_template">Voice state: %1$s</string>
+
+    <string name="connection_label_connected">Server connected</string>
+    <string name="connection_label_connecting">Connecting to Isaac…</string>
+    <string name="connection_label_disconnected">Server disconnected</string>
+    <string name="connection_label_unknown">Connection unknown</string>
+    <string name="connection_badge_connected">Live</string>
+    <string name="connection_badge_connecting">Syncing</string>
+    <string name="connection_badge_disconnected">Offline</string>
+    <string name="connection_badge_unknown">Unknown</string>
+    <string name="latency_badge">%1$s ms</string>
+    <string name="status_region">Connection and voice status</string>
+
+    <string name="empty_state_headline">Start a conversation with Isaac</string>
+    <string name="empty_state_subtext">Type a message or arm voice mode to talk hands-free.</string>
+    <string name="empty_state_voice_off">Voice mode is currently off. Turn it on when you want wake word input.</string>
+    <string name="empty_state_voice_on">Voice mode is ready. Say your wake word or tap the mic to speak.</string>
+    <string name="empty_state_icon_desc">Conversation starter illustration</string>
+    <string name="input_hint">Message Isaac…</string>
+
+    <string name="typing_assistant_thinking">Isaac is thinking…</string>
+    <string name="typing_assistant_speaking">Isaac is speaking…</string>
+
+    <string name="microphone_permission_required">Microphone permission required for voice input</string>
+    <string name="microphone_permission_required_wake_word">Microphone permission is required for wake word detection</string>
+    <string name="grant">Grant</string>
+    <string name="speech_recognition_unavailable">Speech recognition unavailable. Install Google Speech Services from Play Store.</string>
+    <string name="gateway_not_configured">No server address yet. Finish setup to connect.</string>
+    <string name="first_run_prompt">Hey Isaac, how’s it going?</string>
+    <string name="enter_message">Enter a message</string>
+    <string name="message_queued">Queued to send after Isaac finishes</string>
+    <string name="configure_gateway_first">Set the server address in Settings first</string>
+
+    <string name="notification_starting">Starting up…</string>
+    <string name="notification_loading">Loading voice models…</string>
+    <string name="notification_wake_armed">Wake word armed</string>
+    <string name="notification_wake_heard">Wake word heard. Listening now.</string>
+    <string name="notification_listening">Listening… speak now</string>
+    <string name="notification_processing">Isaac is thinking…</string>
+    <string name="notification_speaking">Isaac is speaking…</string>
+    <string name="notification_stt_error">STT error</string>
+    <string name="notification_wake_error">Wake word error. Check settings.</string>
+    <string name="notification_route_headphones"> 🎧</string>
+    <string name="notification_route_speaker"> 🔊</string>
+    <string name="notification_voice_mode_off">Voice input disabled. Tap the voice control to re-enable it.</string>
+
+    <string name="hint_api_token">API token (optional)</string>
+    <string name="hint_server_address">Server address</string>
+    <string name="helper_server_address">Host and port, or a full URL, e.g. 100.64.0.1:8091</string>
+    <string name="settings_url_preview">Preview: %1$s</string>
+    <string name="hint_wake_phrase">Wake word</string>
+    <string name="hint_assistant_name">Assistant name</string>
+    <string name="default_assistant_name">Isaac</string>
+    <string name="assistant_name_invalid">One to three words, letters and apostrophes only.</string>
+    <string name="assistant_name_command_word">\"%1$s\" is a voice command word (pause, stop, timer, look and others), so it cannot be part of the name.</string>
+    <string name="assistant_name_on_device">Wakes on \"Hey %1$s\" with the on-device listener. A new name is less reliable than \"Hey Isaac\" at first, because that one was tuned on real recordings. The wake test below shows how well it works.</string>
+    <string name="assistant_name_default">Wakes on \"Hey Isaac\" with the on-device listener. Change the name here and the wake word follows it.</string>
+    <string name="assistant_name_google">The on-device listener cannot spell \"%1$s\" (it knows only the letters A to Z), so the wake word uses Google speech recognition, which pauses other audio every few seconds.</string>
+    <string name="assistant_name_off_device">The on-device listener is off, so the wake word uses Google speech recognition.</string>
+    <string name="hint_word_fixes">Names and words Isaac mishears</string>
+    <string name="hint_calendar_exclude">Leave out events whose notes contain</string>
+    <string name="label_calendar_exclude_help">Text to look for in an event\'s notes. Matching events are not read in the calendar answer; it ends with how many were left out. Empty reads everything.</string>
+    <string name="label_word_fixes_help">One per line. A name on its own helps Isaac hear it. For a word Isaac keeps mishearing, write \"heard = meant\", for example: Bear Hollow = Birchhollow</string>
+
+    <string name="section_live_preview">Live preview</string>
+
+    <string name="settings_accent_color_title">Accent color</string>
+    <string name="settings_accent_color_subtitle">The highlight color for your chat bubble and toolbar.</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_green">Green</string>
+    <string name="color_purple">Purple</string>
+    <string name="color_red">Red</string>
+    <string name="color_teal">Teal</string>
+    <string name="settings_markdown_title">Format text in the chat</string>
+    <string name="settings_markdown_subtitle">Show bold text, lists and links in replies instead of raw symbols.</string>
+
+    <string name="label_api_timeout_value">%1$d s</string>
+    <string name="btn_test_tts">Test voice</string>
+    <string name="label_tts_voice">Voice</string>
+    <string name="label_tts_substitution_mode">How symbols and formatting are spoken</string>
+    <string name="label_system_default">Phone default</string>
+    <string name="tts_mode_none">None</string>
+    <string name="tts_mode_custom">Custom rules (default)</string>
+    <string name="tts_mode_speechmarkdown">SpeechMarkdown</string>
+    <string name="label_sound_cues">Cues</string>
+    <string name="label_diag_upload">Send debug log to the server</string>
+    <string name="label_diag_upload_summary">Sends the in-app log to your server every 20 seconds, for troubleshooting. Logs can include the text of your requests. Off by default.</string>
+    <string name="label_wake_sound">Ready</string>
+    <string name="label_tick_sound">Thinking</string>
+    <string name="label_end_sound">Done</string>
+    <string name="label_stt_accepted_sound">Heard you</string>
+    <string name="label_cue_volume">%1$d%%</string>
+    <string name="label_tts_speed_value">%1$.1fx</string>
+    <string name="label_tts_pitch_value">%1$.1fx</string>
+    <string name="label_countdown_value">%1$.0f s</string>
+    <string name="label_answer_pause_value">%1$.1f s</string>
+    <string name="label_voice_button">Listen for the voice button</string>
+    <string name="label_voice_button_summary">Touch and hold on the earbuds, or the car\'s voice button, starts Isaac. Play and pause taps still control music.</string>
+    <string name="btn_assistant_app">Assistant app</string>
+    <string name="voice_button_routes">%1$s. Voice button goes to %2$s.</string>
+    <string name="voice_button_is_assistant">Isaac is the phone\'s assistant app</string>
+    <string name="voice_button_not_assistant">Isaac is not the phone\'s assistant app yet</string>
+    <string name="voice_button_test_waiting">Press or hold the earbud, headset or car voice button now (10 s)…</string>
+    <string name="voice_button_test_ok">Button works: %1$s at %2$s. A press now starts Isaac, even with the screen locked.</string>
+    <string name="voice_button_test_ok_off">The button reached Isaac (%1$s at %2$s), but the switch above is off, so presses are ignored.</string>
+    <string name="voice_button_test_not_assistant">Nothing arrived in 10 s. Isaac is not the phone\'s assistant app, so presses go to %1$s. Tap Assistant app, choose %2$s as the digital assistant app, then test again.</string>
+    <string name="voice_button_test_no_event">Nothing arrived in 10 s, although Isaac is the assistant app. In the earbuds\' companion app, set touch and hold to the voice assistant. A car sends its voice button only while connected for calls.</string>
+    <string name="label_send_wait_value">%1$.1f s</string>
+    <string name="label_silence_timeout_value">%1$d s</string>
+    <string name="label_mic_gain">On-device listener gain</string>
+    <string name="label_preview_before">Before (raw input)</string>
+    <string name="label_preview_after">After (spoken output)</string>
+    <string name="label_audio_level">Audio Level</string>
+    <string name="label_stt_test_result">Microphone result: -</string>
+    <string name="btn_test_stt_recognition">Test speech recognition</string>
+    <string name="label_stt_diag_result">Recognition: -</string>
+    <string name="label_ww_sensitivity">Wake word sensitivity</string>
+    <string name="btn_test_ww">Test wake word</string>
+    <string name="label_ww_test_result">Wake word result: -</string>
+    <string name="btn_test_mic">Test microphone</string>
+
+    <string name="btn_test_api">Test connection</string>
+    <string name="btn_testing_api">Testing…</string>
+    <string name="btn_api_ok">Connected</string>
+    <string name="btn_api_failed">Failed</string>
+    <string name="label_share_messages">Share incoming messages with Isaac</string>
+    <string name="label_share_messages_summary">Off by default. Choose where the sender, app and text of incoming messages may go.</string>
+    <string name="share_messages_off">Off</string>
+    <string name="share_messages_off_summary">Nothing about your messages leaves this phone. Isaac cannot answer questions about them.</string>
+    <string name="share_messages_ask">When you ask</string>
+    <string name="share_messages_ask_summary">Messages from the last 24 hours stay on this phone. When you ask about them, only the matching ones go to your server, with that question.</string>
+    <string name="share_messages_always">Always share</string>
+    <string name="share_messages_always_summary">Each text is copied to your server as it arrives and deleted after 24 hours. Isaac can then find a message without asking the phone.</string>
+    <string name="dialog_share_server_copy_title">Delete the server\'s copy?</string>
+    <string name="dialog_share_server_copy_body">Messages sent while Always share was on stay on your server for up to 24 hours. Delete them now? Clear message history also deletes them later.</string>
+    <string name="btn_delete">Delete</string>
+    <string name="btn_keep">Keep</string>
+    <string name="btn_clear_messages">Clear message history</string>
+    <string name="btn_clear_messages_summary">Removes message announcements, read-outs and the messages kept for When you ask from this phone, and the server\'s copy if Always share is or was on.</string>
+    <string name="dialog_clear_messages_title">Clear message history?</string>
+    <string name="dialog_clear_messages_body">Removes incoming messages from the chat history, the reply queue and the messages kept for When you ask on this phone. The rest of the conversation stays. Messages Isaac has already seen stay in its conversation until you start a new session.</string>
+    <string name="dialog_clear_messages_body_server">Removes incoming messages from the chat history, the reply queue and the messages kept for When you ask on this phone, and asks your server to delete the messages it received. Messages Isaac has already seen stay in its conversation and turn log until you start a new session.</string>
+    <string name="btn_clear">Clear</string>
+    <string name="btn_new_session">New session</string>
+    <string name="btn_new_session_summary">Your next message starts a new conversation.</string>
+    <string name="label_log_buffer">In-app log</string>
+    <string name="btn_copy_logs">Copy</string>
+    <string name="btn_export_logs">Export</string>
+    <string name="btn_clear_logs">Clear</string>
+    <string name="label_voice_endpoint_placeholder">Voice endpoint: -</string>
+    <string name="label_server_placeholder">Server: -</string>
+    <string name="label_version_placeholder">Version: -</string>
+    <string name="label_tts_placeholder">Voice: -</string>
+    <string name="label_logs_when_enabled">[Logs will appear here when Debug Mode is ON]</string>
+    <string name="default_wake_phrase">Hey Isaac</string>
+    <string name="back">Back</string>
+
+    <string name="label_wake_on_device">Listen for the wake word on the phone</string>
+    <string name="label_wake_on_device_summary">On: the phone listens for the wake word itself, without pausing music or audiobooks. Off: Google speech recognition listens instead; it accepts any wake word but pauses other audio every few seconds.</string>
+    <string name="label_wake_clips">Save wake audio for tuning</string>
+    <string name="label_wake_clips_summary">Sends the 12 seconds of audio before each \"Hey Isaac\" to your server, so misses and false wakes can be used to tune the on-device listener. Kept 60 days. Off by default.</string>
+    <string name="help_title">Help</string>
+    <string name="qs_start_title">Get started</string>
+    <string name="qs_start_body">Tap Armed to turn on voice mode, then say \"Hey Isaac\". A \"Listening\" cue plays when Isaac is ready. Talk normally: Isaac answers a few seconds after you stop talking, or say \"over over\" to send at once. After a reply Isaac keeps listening for a follow-up, then says \"Stopped listening\" and waits for the wake word again. Typing in the message box works the same way.</string>
+    <string name="qs_cancel_title">Stop listening</string>
+    <string name="qs_cancel_body">\"Cancel\" or \"stop listening\" ends the conversation at once. \"Hey Isaac\" starts the next one.</string>
+    <string name="qs_media_title">Music and audio</string>
+    <string name="qs_media_body">Works with any player that shows a media notification.\n• \"Pause\" and \"play\"\n• \"Skip\" and \"previous track\"\n• \"Go back 30 seconds\" and \"skip ahead\"\nThe player pauses while you talk to Isaac and carries on when the conversation ends.</string>
+    <string name="qs_timers_title">Timers and reminders</string>
+    <string name="qs_timers_body">• \"Set a timer for 20 minutes for the pasta\"\n• \"5 minute timer\"\n• \"Remind me in 10 minutes to flip the steaks\"\n• \"How much time is left\"\n• \"Cancel the pasta timer\", \"cancel timer 2\", \"cancel all timers\"\nEach timer shows a countdown notification with its number. When one is done Isaac says so, and repeats it until you answer; \"got it\" stops it. Timers run up to a day. For longer reminders, or a set time, just ask Isaac.</string>
+    <string name="qs_texts_title">Text messages</string>
+    <string name="qs_texts_body">Allow it once in Settings, under Permissions &amp; access. With voice mode armed and earbuds in, a new message is read aloud with an offer to reply. Say your reply, hear it read back, and say \"yes\" to send. A message that arrives while you are talking waits until you finish. Without earbuds nothing is read out loud.\n• \"Any new texts?\"\n• \"Reply to Sam, on my way\"\nReplies get a capital letter and a full stop. By default messages stay on the phone and Isaac never sees them. Settings, Privacy, lets you share them.</string>
+    <string name="qs_emoji_title">Emoji in replies</string>
+    <string name="qs_emoji_body">Say the name and \"emoji\" anywhere in a reply: \"on my way thumbs up emoji\". The starred ones also work alone as the whole reply.\n👍 thumbs up*   👎 thumbs down*   ❤️ heart*\n😂 laughing face*   🙂 smiley face*   😢 sad face*\n😉 winking face*   👏 clapping hands*   🙏 praying hands*\n👌 okay hand*   💯 hundred   🔥 fire   😘 kiss   😮 wow</string>
+    <string name="qs_ask_title">Ask anything</string>
+    <string name="qs_ask_body">Quick questions you would ask a search engine: the time, the weather, \"convert 200 C to Fahrenheit\", \"how many cups is 20 tablespoons\". For a recipe or a repair, ask Isaac to walk you through it; it gives one step at a time, and \"what\'s next\", \"go back\" and \"what do I need\" work even after a long break. You can attach a photo with the picture button.</string>
+    <string name="qs_trouble_title">If something stops working</string>
+    <string name="qs_trouble_body">The line under the title shows whether the server is reachable. Typed chat always works as a fallback. If the wake word stops responding, toggle Armed off and on. The wake listener can be switched in Settings, under Wake word.</string>
+    <!-- Camera mode (camera/CameraActivity.kt). -->
+    <string name="camera_mode">Camera mode</string>
+    <string name="camera_look">Look</string>
+    <string name="camera_frozen_badge">FROZEN, tap for live</string>
+    <string name="camera_frozen_badge_burst">Picture %1$d of %2$d, tap for next</string>
+        <string name="camera_frozen_description">The frame Isaac answered about</string>
+    <string name="camera_preview_description">Camera preview</string>
+    <string name="camera_status_idle">Camera ready</string>
+    <string name="camera_no_permission">Camera mode needs the camera permission.</string>
+    <!-- Settings, Phone commands (commands/PhoneCommands.kt is the list) and directions (navigation/MapsLauncher.kt). -->
+    <string name="phone_commands_title">Phone commands</string>
+    <string name="phone_commands_always_on">Always on</string>
+    <string name="qs_commands_title">What the phone does itself</string>
+    <string name="channel_directions">Directions</string>
+    <string name="directions_notification_title">Start navigation to %1$s</string>
+    <string name="directions_notification_public">Directions are ready</string>
+    <string name="directions_notification_text">Tap to open the directions.</string>
+    <string name="directions_notification_action">Start</string>
+
+    <!-- Guided setup (setup/SetupActivity.kt, 2026-10-29). Written for any user: "the assistant"
+         or the %1$s name placeholder, never a fixed name. One line of why per step. -->
+    <string name="setup_title">Setup</string>
+    <string name="setup_open">Set up</string>
+    <string name="setup_run_again">Run setup again</string>
+    <string name="setup_run_again_summary">Walks through the server, the microphone, background use, a wake test and the name, one step at a time.</string>
+    <string name="setup_step_of">Step %1$d of %2$d</string>
+    <string name="setup_next">Next</string>
+    <string name="setup_skip">Skip</string>
+    <string name="setup_back">Back</string>
+    <string name="setup_start">Start</string>
+    <string name="setup_finish">Finish</string>
+    <string name="setup_allowed">Allowed.</string>
+    <string name="setup_not_allowed">Not allowed yet.</string>
+    <string name="setup_open_app_settings">Android will not ask again. Open the app\'s settings, Permissions, to allow it.</string>
+
+    <string name="setup_welcome_title">Set up Wakelark</string>
+    <string name="setup_welcome_why">A few steps, about a minute. Everything here can be changed later in Settings. The camera, calls and location are asked for when you first use them.</string>
+    <string name="setup_welcome_body">This app is a hands-free voice for your own Claude Code server: you talk, the assistant on your server answers out loud. Timers, calls, texts, music and the camera are handled on the phone itself.\n\nYou need the server running first. server/README.md in the app\'s repository explains how to set it up.</string>
+
+    <string name="setup_server_title">Your server</string>
+    <string name="setup_server_why">Required: every question goes to your own server; nothing else answers.</string>
+    <string name="setup_server_hint">Server address</string>
+    <string name="setup_server_helper">For example 192.168.1.20:8091, or a Tailscale name such as myserver.example.ts.net:8091</string>
+    <string name="setup_token_hint">Token (optional)</string>
+    <string name="setup_token_helper">Leave blank unless your server, or a proxy in front of it, asks for one.</string>
+    <string name="setup_test_connection">Test connection</string>
+    <string name="setup_testing">Testing…</string>
+    <string name="setup_server_untested_title">Continue without a working connection?</string>
+    <string name="setup_server_untested_body">The address is saved. The assistant cannot answer until the server can be reached; you can test it again in Settings.</string>
+    <string name="setup_continue">Continue</string>
+
+    <string name="setup_name_hint">Name</string>
+
+    <string name="setup_mic_title">Microphone</string>
+    <string name="setup_mic_why">Required: the app listens for the wake word and for what you say.</string>
+    <string name="setup_mic_allow">Allow the microphone</string>
+
+    <string name="setup_background_title">Notifications and background use</string>
+    <string name="setup_background_why">So you can see when it is listening, and so battery saving does not stop it.</string>
+    <string name="setup_notifications_why">Shows when the assistant is listening, and your timers with a button to stop them.</string>
+    <string name="setup_notifications_allow">Allow notifications</string>
+
+
+    <string name="setup_texts_title">Texts</string>
+    <string name="setup_texts_why">Reads new messages aloud and replies by voice, and sends new texts. Then choose whether the assistant may see them.</string>
+    <string name="setup_texts_read">Read and reply to messages</string>
+    <string name="setup_texts_read_summary">Uses notification access, which Android grants on its own settings page: find the app in the list and turn it on.</string>
+    <string name="setup_texts_send">Send new texts</string>
+    <string name="setup_texts_send_summary">For \"text Sam saying on my way\". Finding Sam needs Calls and contacts too.</string>
+
+
+
+    <string name="setup_battery_why">The app listens for the wake word all the time; battery saving can stop it without telling you.</string>
+    <string name="setup_battery_allow">Allow background use</string>
+    <string name="setup_dnd_why">Alerts from your server, such as a power cut, buzz like a text even with Do Not Disturb on. Optional.</string>
+    <string name="setup_dnd_allow">Let alerts through Do Not Disturb</string>
+    <string name="setup_dnd_done">Alerts come through Do Not Disturb.</string>
+    <string name="setup_battery_done">Battery saving will not stop the app.</string>
+
+    <string name="setup_assistant_title">Voice button</string>
+    <string name="setup_assistant_why">Lets the earbud, headset or car voice button start the assistant, also with the screen locked.</string>
+    <string name="setup_assistant_body">In the list that opens, choose %1$s as the digital assistant app, then come back here.</string>
+    <string name="setup_assistant_open">Open assistant settings</string>
+    <string name="setup_assistant_done">%1$s is the digital assistant app.</string>
+
+    <string name="setup_wake_title">Name and wake test</string>
+    <string name="setup_wake_why">Pick the name you will say, then check the phone hears \"Hey\" and that name before you rely on it.</string>
+    <string name="setup_wake_start">Start the test</string>
+    <string name="setup_wake_say">Say \"%1$s\" a few times, pausing between tries (%2$d s).</string>
+    <string name="setup_wake_caught">Heard it %1$d so far. Say it again, or go on.</string>
+            <string name="setup_wake_tip">Tips: hold the phone at arm\'s length and speak as you would to a person across a table. A name that sounds like everyday words is harder; Settings has a sensitivity slider and the same test.</string>
+    <string name="setup_wake_needs_mic">The wake test needs the microphone. Allow it first.</string>
+    <string name="setup_wake_error">The listener stopped: %1$s</string>
+
+    <string name="setup_done_title">All set</string>
+    <string name="setup_done_why">Things to try. Help in the menu lists the rest.</string>
+    <string name="setup_done_tries">• \"%1$s, what can you do?\"\n• \"%1$s, set a timer for five minutes\"\n• \"%1$s, call Sam\"\n• \"%1$s, any new texts?\"\n• \"%1$s, take a look at this\"\n• Say \"cancel\" to stop at any time</string>
+    <string name="setup_missing_required">%1$s is still needed.</string>
+    <string name="slider_title_reply_window">Time to start talking</string>
+    <string name="slider_title_send_delay">Extra wait when you trail off</string>
+    <string name="slider_title_mid_answer_pause">Pause that ends your turn</string>
+    <string name="slider_title_cancel_window">Time to say cancel or undo</string>
+    <string name="label_time_format">Time format</string>
+    <string name="label_units">Units</string>
+    <string name="pref_follow_phone">Follow the phone</string>
+    <string name="pref_time_12h">12 hour</string>
+    <string name="pref_time_24h">24 hour</string>
+    <string name="pref_units_metric">Metric</string>
+    <string name="pref_units_imperial">Imperial</string>
+    <string name="label_read_aloud">Read messages aloud</string>
+    <string name="label_read_aloud_summary">Announces new messages and asks before reading them. Off stops both.</string>
+    <string name="btn_read_apps">Choose which apps are read</string>
+    <string name="read_apps_title">Read messages from</string>
+    <string name="read_apps_empty">No messaging app has sent a message yet. Apps appear here after their first message.</string>
+    <string name="read_apps_done">Done</string>
+    <string name="label_show_message_text">Show message text</string>
+    <string name="label_show_message_text_summary">Off keeps the words of messages out of the chat.</string>
+    <string name="label_mark_read">Mark as read</string>
+    <string name="label_mark_read_summary">Marks a message read in its app once it has been read out in full. This can send a read receipt.</string>
+    <string name="location_mode_send">Send when needed</string>
+    <string name="location_mode_send_summary">Your location goes to Isaac only with a request that needs it, such as the weather or the nearest gas station. While Isaac is listening, the phone refreshes it about once a minute.</string>
+    <string name="location_mode_ask">Ask first</string>
+    <string name="location_mode_ask_summary">Isaac asks out loud before sending your location. Say yes or no.</string>
+    <string name="location_mode_none">No access</string>
+    <string name="location_mode_none_summary">Your location never leaves the phone. Isaac asks which place you mean.</string>
+    <string name="location_mode_fixed">Fixed place</string>
+    <string name="location_mode_fixed_summary">A place you pick on a map is used for every request.</string>
+    <string name="location_fixed_none_picked">Fixed place: none picked yet</string>
+    <string name="location_fixed_picked">Fixed place: %1$s</string>
+    <string name="btn_pick_place">Pick the place on a map</string>
+    <string name="picker_title">Pick a place</string>
+    <string name="picker_not_found">No place found for that search.</string>
+    <string name="label_share_location">Location for Isaac</string>
+    <string name="label_share_location_summary">Weather and nearby places. A place you say in the request always wins.</string>
+    <string name="label_send_without_yes">Send texts without waiting for a yes</string>
+    <string name="label_send_without_yes_summary">Less safe. After Isaac reads your text back, it is sent when Time to say cancel or undo runs out, unless you say cancel. Calls always use the countdown.</string>
+    <string name="old_app_notice">An older version (Isaac Voice) is installed. Uninstall it so the two do not fight over the microphone.</string>
+    <string name="old_app_notice_button">Open its app info</string>
+
+    <!-- Settings redesign (settings/SettingsActivity.kt, 2026-10-29). Page titles are also the list labels. -->
+    <string name="settings_page_permissions">Permissions &amp; access</string>
+    <string name="settings_page_assistant">Assistant &amp; server</string>
+    <string name="settings_page_wake">Wake word</string>
+    <string name="settings_page_listening">Conversation</string>
+    <string name="settings_page_speech">Sounds &amp; voice</string>
+    <string name="settings_page_messages">Messages</string>
+    <string name="settings_page_phone_commands">Phone commands &amp; camera</string>
+    <string name="settings_page_appearance">Display</string>
+    <string name="settings_page_diagnostics">Diagnostics</string>
+    <string name="settings_page_about">About</string>
+    <string name="settings_head_setup">Not sure what to allow?</string>
+    <string name="settings_head_server">Server</string>
+    <string name="settings_head_assistant">Assistant</string>
+    <string name="settings_head_writes">Saving notes and changes</string>
+    <string name="settings_head_wake_phrase">Wake word</string>
+    <string name="settings_head_voice_button">Voice button</string>
+    <string name="settings_head_advanced">Advanced</string>
+    <string name="settings_head_interrupting">Interrupting</string>
+    <string name="settings_head_text_rules">Voice text rules</string>
+    <string name="settings_head_reminders">Reminders</string>
+    <string name="reminder_delivery_phone">On this phone</string>
+    <string name="reminder_delivery_phone_summary">The phone keeps reminders and timers and speaks them, on its speaker when no earbuds are connected. Works with no connection.</string>
+    <string name="reminder_delivery_server">Through the server</string>
+    <string name="reminder_delivery_server_summary">Your server keeps reminders and delivers them through its reminder hook. Timers stay on the phone either way.</string>
+    <string name="slider_title_watch_interval">How often to look</string>
+    <string name="label_watch_interval_value">%1$d s</string>
+    <string name="label_shutter_sound">Shutter sound</string>
+    <string name="label_shutter_sound_summary">Play a camera click when a picture is taken.</string>
+    <string name="label_shutter_vibrate">Vibrate on a picture</string>
+    <string name="label_shutter_vibrate_summary">Buzz briefly when a picture is taken.</string>
+    <string name="label_boxes_follow">Track the item</string>
+    <string name="label_boxes_follow_summary">Keep the boxes on the item while you move the phone slowly.</string>
+    <string name="label_camera_save_copy">Save pictures sent to Isaac</string>
+    <string name="label_camera_save_copy_summary">Photos and screenshots you send are also saved to Pictures/Wakelark on this phone. If your gallery backs up to the cloud, they go there too. On by default, so you keep a record.</string>
+    <string name="label_tell_phone_actions">Tell the assistant what the phone did</string>
+    <string name="label_tell_phone_actions_summary">When the phone opens an app, plays music or takes a picture, the assistant is told what it was and whether it worked, so it can answer "did you open it?" correctly. Only the command name, the first words you said and the time go to the server. On by default.</string>
+    <string name="settings_head_reading">Reading aloud</string>
+    <string name="settings_head_theme">Theme</string>
+    <string name="settings_head_logging">Logging</string>
+    <string name="settings_open_quick_start">Help</string>
+    <string name="slider_title_server_timeout">Wait for the server</string>
+    <string name="slider_title_tts_speed">Speech speed</string>
+    <string name="slider_title_tts_pitch">Pitch</string>
+    <string name="slider_title_cue_volume">Cue volume</string>
+    <string name="label_tts_test_result">Voice test: -</string>
+    <string name="label_log_detail">Log detail</string>
+    <string name="write_mode_confirm">Ask first</string>
+    <string name="write_mode_confirm_summary">Isaac asks before saving a note or changing a file. This is the default.</string>
+    <string name="write_mode_undo">Save at once, with time to cancel</string>
+    <string name="write_mode_undo_summary">Isaac saves right away and says you can undo for %1$d s. Change the time with Time to say cancel or undo.</string>
+    <string name="perm_mic_name">Microphone</string>
+    <string name="perm_mic_why">Hear the wake word and what you say</string>
+    <string name="perm_notifications_name">Notifications</string>
+    <string name="perm_notifications_why">Show when Isaac is listening, and timers with a Stop button</string>
+    <string name="perm_calls_name">Calls, contacts and texts</string>
+    <string name="perm_calls_why">Call and text people by name. Contacts stay on the phone</string>
+    <string name="perm_messages_name">Read and reply to messages</string>
+    <string name="perm_messages_why">Read new messages aloud and answer by voice</string>
+    <string name="perm_location_name">Location</string>
+    <string name="perm_location_why">Remember where you parked</string>
+    <string name="perm_camera_name">Camera</string>
+    <string name="perm_camera_why">Take photos and use camera mode</string>
+    <string name="screenshot_service_label">Wakelark: screenshots by voice</string>
+    <string name="screenshot_service_description">Takes a screenshot of your screen when you ask by voice, for example \"look at my screen\", and sends it to your own assistant server. It does not read or change anything else on the screen.</string>
+    <string name="perm_screen_name">Screen reading for screenshots</string>
+    <string name="perm_screen_why">Take a screenshot when you ask, and send it to Isaac</string>
+    <string name="perm_full_screen_name">Full screen alerts</string>
+    <string name="perm_full_screen_why">Show the alarm screen with Stop and Snooze when an alarm rings</string>
+    <string name="perm_alarms_name">Alarms and reminders</string>
+    <string name="perm_alarms_why">Ring timers on time with the screen off (alarms always do)</string>
+    <string name="perm_calendar_name">Calendar</string>
+    <string name="perm_calendar_why">Answer what is on your calendar</string>
+    <string name="perm_dnd_name">Do Not Disturb access</string>
+    <string name="perm_dnd_why">Let alerts come through Do Not Disturb, as a text does</string>
+    <string name="perm_background_name">Background use</string>
+    <string name="perm_background_why">Keep listening for the wake word with the screen off</string>
+
+    <!-- v46 settings pass (2026-10-30). -->
+    <string name="info_more_about">More about %1$s</string>
+    <string name="info_got_it">Got it</string>
+    <string name="settings_page_privacy">Privacy</string>
+    <string name="settings_page_confirmations">Confirmations</string>
+    <string name="settings_page_cue_sounds">Tones</string>
+    <string name="settings_head_privacy_leaves">What leaves this phone</string>
+    <string name="settings_head_test">Test</string>
+    <string name="settings_head_tests">Tests</string>
+    <string name="settings_head_names">Names and words</string>
+    <string name="settings_head_language_region">Language and region</string>
+    <string name="settings_head_chat_format">Chat</string>
+
+    <string name="patience_title">Patience</string>
+    <string name="patience_info">Patience decides when you have finished talking. If Isaac cuts you off, choose Relaxed, or raise Pause that ends your turn under Advanced. Quick answers sooner but may cut in when you pause to think. Each choice sets three numbers: the pause that ends your turn (shorter after a few words, such as \"pause\"), the extra wait when you trail off on a word like \"and\", and how long Isaac waits for you to start. Moving a slider makes the choice Custom.</string>
+    <string name="patience_custom">Custom</string>
+    <string name="slider_summary_reply_window">After the wake word, how long Isaac waits for you to start. Also the follow-up time when Keep listening after replies is off.</string>
+    <string name="slider_summary_send_delay">When you stop on a word like \"and\", \"but\" or \"the\", or after only a word or two that is not a command, Isaac listens this much longer for the rest. A very long turn gets part of this time.</string>
+    <string name="slider_summary_mid_answer_pause">How long you can pause before Isaac takes your words and answers. Raise it if Isaac cuts you off. A few words or a short command such as \"pause\" get a shorter wait, set by Patience.</string>
+    <string name="slider_summary_cancel_window">How long you have to say cancel before a text or call goes, and to undo a saved note.</string>
+    <string name="slider_summary_server_timeout">How long the phone waits for Isaac\'s answer before saying the server could not be reached.</string>
+    <string name="slider_summary_sensitivity">Lower means fewer false wakes. Higher means it hears you more easily.</string>
+    <string name="slider_summary_tts_speed">How fast replies are spoken.</string>
+    <string name="slider_title_reply_length">Reply length</string>
+    <string name="slider_summary_reply_length">How long answers are by default, from a sentence or two up to a podcast. Ask for a different length in your own words any time.</string>
+    <string name="label_reply_length_value">%1$s, %2$s</string>
+    <string name="reply_length_info">The default length of a spoken answer. Brief is a sentence or two. Short is about 30 seconds, Medium about 2 minutes, Long about 5 minutes, Very long about 15 minutes, and Podcast runs 30 to 60 minutes. What you ask for in your own words (\"give me a ten minute rundown\", \"just the short version\") always wins, and no setting cuts an answer off. You can stop a long answer at any time by talking over it or saying stop.</string>
+    <string name="slider_summary_tts_pitch">How high or low the voice sounds.</string>
+    <string name="slider_summary_cue_volume">How loud the tones are.</string>
+    <string name="slider_summary_watch_interval">How often watch mode takes a new look. Rounded to steps of 5 s.</string>
+
+    <string name="interrupt_info">This decides how you can stop Isaac mid-reply. Auto lets you talk over Isaac in quiet places. In traffic or other loud places, noise could stop a reply by mistake, so there Auto listens only for the wake word and stop words. Choose Talk over Isaac if you always want any speech to count, Wake word only for noisy places, or Off to let every reply finish. All of these need the on-device listener.</string>
+    <string name="interrupt_auto">Auto</string>
+    <string name="interrupt_auto_summary">Talk over Isaac in quiet places; in traffic or road noise, only the wake word or stop words.</string>
+    <string name="interrupt_talk">Talk over Isaac</string>
+    <string name="interrupt_talk_summary">Any speech stops the reply. The first word or two may be lost; say them again.</string>
+    <string name="interrupt_wake">Wake word only</string>
+    <string name="interrupt_wake_summary">Only the wake word stops the reply.</string>
+    <string name="interrupt_off">Off</string>
+    <string name="interrupt_off_summary">Nothing interrupts a reply. Say the wake word after it ends.</string>
+    <string name="interrupt_needs_listener">Needs the on-device listener. Turn it on under Wake word, Advanced.</string>
+
+    <string name="cue_info">Cues tell you when Isaac is listening, thinking or done. Tones are quick and quiet. Spoken says a word such as Listening, which helps when you cannot look at the phone but takes longer. Off removes the cues, so you will not hear when Isaac is ready for you.</string>
+    <string name="cue_tones_summary">Short sounds for ready, thinking and done.</string>
+    <string name="cue_spoken_summary">Says \"Listening\" and \"Thinking\" instead of playing tones.</string>
+    <string name="cue_off_summary">No cues. You will not hear when Isaac is ready for you.</string>
+    <string name="cue_sounds_row">Choose tones</string>
+    <string name="cue_sounds_row_summary">Pick the tone for ready, thinking, done and heard you.</string>
+    <string name="cue_sounds_row_off">Tones are not in use. Choose Tones under Cues first.</string>
+    <string name="cue_sounds_intro">Each tone plays when you pick it. Choose None to silence that cue.</string>
+
+    <string name="voice_row_title">Voice</string>
+    <string name="voice_picker_title">Choose a voice</string>
+
+    <string name="theme_system">Match phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <string name="info_location">Weather and questions like the nearest gas station need a place. Send when needed shares your location with a request that needs it; Ask first asks before each one; No access never shares it, and Isaac asks which place you mean; Fixed place uses a place you pick on a map. A place you say in the request, like a zip code, a city and state, or at home, always wins. Your server receives the location, so use this only with a server you trust.</string>
+    <string name="info_wake_clips">When this is on, the 12 seconds of audio before each wake word are sent to your server, to tune the on-device listener when it misses or wakes by mistake. The audio can include anything said near the phone. Off by default; turn it on only while you are tuning, then off again.</string>
+    <string name="info_write_mode">This decides what happens when Isaac wants to save a note or change a file. Ask first makes Isaac wait for a yes every time. Save at once, with time to cancel saves right away and lets you undo for a few seconds. Asking is safer; saving at once is faster once you trust what Isaac writes. The undo time is Time to say cancel or undo, below.</string>
+
+    <string name="voice_button_row_title">Voice button</string>
+
+    <string name="watch_style_title">Watch mode remarks</string>
+    <string name="watch_style_summary">When watch mode may speak without being asked.</string>
+    <string name="watch_remarks_ask">Only when asked</string>
+    <string name="watch_remarks_ask_summary">Watch mode stays silent and sends nothing until you ask.</string>
+    <string name="watch_remarks_important">Only for something important</string>
+    <string name="watch_remarks_important_summary">Speaks only for a safety problem or a clear mismatch with what you said you are doing.</string>
+    <string name="watch_remarks_changes">When something changes</string>
+    <string name="watch_remarks_changes_summary">Comments when the scene changes, at most one remark every two minutes unless something big changes.</string>
+    <string name="settings_head_camera">Camera</string>
+    <string name="settings_head_commands_always">Always on</string>
+    <string name="phone_commands_always_note">These have no switch and always work: calibrate (the wake word), open settings, over over (send now), cancel and I\'m done. A command whose switch is off still runs when Isaac asks the phone to run it.</string>
+    <string name="phone_commands_show">Show commands</string>
+    <string name="phone_commands_hide">Hide commands</string>
+    <string name="phone_commands_family_count">%1$d of %2$d on</string>
+    <string name="phone_commands_intro_v46">These run on the phone, with no server needed. Switch one off and its words go to Isaac instead. Isaac can still ask the phone to run it.</string>
+    <string name="wake_filter_info">The road-noise filter cuts engine and road rumble before the on-device listener hears it. Auto turns it on for a car or any Bluetooth hands-free link, earbuds included, and leaves it off otherwise. The filter costs a little accuracy on clean audio, so Auto uses it only where it helps. Choose On to always filter or Off to never filter.</string>
+    <string name="wake_filter_auto">Auto</string>
+    <string name="wake_filter_on">On</string>
+    <string name="wake_filter_off">Off</string>
+    <!-- Permissions asked the first time a command needs them (service/JustInTimePermission.kt). -->
+    <string name="jit_camera_reason">To take photos and look at things, %1$s needs the camera.</string>
+    <string name="jit_contacts_reason">To call people by name, %1$s needs your contacts and the phone.</string>
+    <string name="jit_sms_reason">To send a text, %1$s needs permission to send texts.</string>
+    <string name="jit_calendar_reason">To read out what is on your calendar, %1$s needs permission to read it.</string>
+    <string name="jit_location_reason">To remember where you parked, %1$s needs your location.</string>
+    <string name="jit_allow">Allow</string>
+    <string name="jit_not_now">Not now</string>
+    <string name="jit_channel">Permission requests</string>
+    <string name="jit_notification_title">Allow %1$s to do that</string>
+    <string name="jit_notification_text">Tap to allow it, then ask again.</string>
+    <string name="jit_say_notification">I need permission for that. I put a button in your notifications.</string>
+    <string name="jit_say_screen">I need permission for that. I have opened the question on the screen. Allow it, then ask again.</string>
+    <string name="jit_say_settings">I can\'t do that without permission. Android will not ask again, so allow it in the app\'s settings.</string>
+    <string name="label_keep_listening">Keep listening after replies</string>
+    <string name="label_keep_listening_summary">After a reply or a phone action, the mic reopens for a few seconds without the wake word. Say \"that\'s all\" or stay quiet to end it. Off: a reply ends the conversation unless it asks you something.</string>
+    <string name="slider_title_keep_listening">Keep listening for</string>
+    <string name="label_reminder_delivery">Where reminders are kept</string>
+    <string name="label_write_mode">Notes and file changes</string>
+    <string name="slider_title_held_reply">Keep a paused reply for</string>
+    <string name="slider_summary_held_reply">After you pause or interrupt a reply, \"resume\" picks it up within this time. Later, \"resume\" goes to Isaac as a new question.</string>
+    <string name="label_minutes_value">%1$d min</string>
+    <string name="slider_title_sleep_timer">Sleep timer</string>
+    <string name="slider_summary_sleep_timer">Voice mode turns itself off after this long without a wake, to save battery. Each wake restarts the count. It turns off silently; tap the voice mode button to turn it back on.</string>
+    <string name="alarms_section_title">Alarms</string>
+    <string name="alarm_sound_title">Alarm sound</string>
+    <string name="alarm_sound_summary">Pick one of the phone\'s alarm sounds, or Silent.</string>
+    <string name="alarm_sound_default">Phone\'s default alarm</string>
+    <string name="alarm_sound_silent">Silent</string>
+    <string name="alarm_sound_chosen">A chosen sound</string>
+    <string name="alarm_vibrate_title">Vibrate</string>
+    <string name="alarm_vibrate_summary">Vibrate while an alarm rings.</string>
+    <string name="slider_title_snooze">Snooze length</string>
+    <string name="slider_summary_snooze">How long Snooze waits before a Wakelark alarm rings again.</string>
+    <string name="slider_title_alarm_ring">Stop ringing after</string>
+    <string name="slider_summary_alarm_ring">An alarm nobody stops or snoozes goes quiet after this long.</string>
+    <string name="slider_summary_keep_listening">How long the mic stays open after a reply when Keep listening after replies is on. Questions such as \"Read it?\" or \"Answer?\" wait at most 8 seconds.</string>
+    <string name="label_keep_listening_value">%1$d s</string>
+    <!-- Alerts from the server (alerts/AlertCenter.kt, AlertsActivity.kt) -->
+    <string name="alerts_channel">Alerts from the server</string>
+    <string name="alerts_screen">Alerts</string>
+    <string name="alerts_title">Alert</string>
+    <string name="alerts_question">Question from the server</string>
+    <string name="alerts_reply">Reply</string>
+    <string name="alerts_many">%1$d alerts</string>
+    <string name="alerts_note">The last week of alerts from the server. A new one is read aloud only on a device marked private.</string>
+    <string name="alerts_empty">No alerts this week.</string>
+    <string name="alerts_unreachable">Server unreachable since %1$s</string>
+    <string name="alerts_unreachable_text">Alerts cannot arrive until the phone reaches the server again (Tailscale on?).</string>
+    <string name="alerts_answered">Answered: %1$s</string>
+    <string name="alerts_already">Already answered: %1$s</string>
+    <string name="alerts_expired">That question has expired.</string>
+    <string name="alerts_unknown">That question is no longer open.</string>
+    <string name="alerts_not_sent">Answer not sent: the server could not be reached.</string>
+    <!-- Side drawer (ui/NavDrawer.kt), v66 -->
+    <string name="nav_chat">Chat</string>
+    <string name="nav_camera">Camera</string>
+    <string name="nav_help">Help</string>
+    <string name="tasks_title">Tasks</string>
+    <string name="tasks_unavailable">Could not load tasks from the server.</string>
+    <string name="tasks_empty">No open tasks.</string>
+    <string name="tasks_sort">Sort: %1$s</string>
+    <string name="tasks_sort_due">Due</string>
+    <string name="tasks_sort_priority">Priority</string>
+    <string name="tasks_sort_waiting">Waiting on you</string>
+    <string name="tasks_sort_updated">Recently updated</string>
+    <string name="tasks_due">Due %1$s</string>
+    <string name="tasks_priority_high">High priority</string>
+    <string name="tasks_priority_med">Medium priority</string>
+    <string name="tasks_priority_low">Low priority</string>
+    <string name="tasks_waiting">Waiting on you</string>
+    <string name="tasks_done">Done</string>
+    <string name="tasks_done_ask">Mark \"%1$s\" done?</string>
+    <string name="tasks_mark_done">Mark done</string>
+    <string name="tasks_note_title">Note for \"%1$s\"</string>
+    <string name="tasks_note_hint">Note</string>
+    <string name="tasks_save_note">Save note</string>
+    <string name="tasks_cancel">Cancel</string>
+    <string name="skills_title">Skills</string>
+    <string name="skills_note">Tap a skill, then speak. It stays on until the conversation ends.</string>
+    <string name="skills_empty">No skills available from the server.</string>
+    <string name="skills_active">active</string>
+    <string name="nav_open">Open the menu</string>
+    <string name="nav_new_session_ask">Start a new session? The chat on screen is cleared.</string>
+    <string name="nav_new_session_yes">New session</string>
+    <string name="nav_cancel">Cancel</string>
+    <!-- Audio in the chat (ui/ChatAudio.kt), v67 -->
+    <string name="audio_play">Play</string>
+    <string name="audio_pause">Pause</string>
+    <string name="audio_position">Position in the audio</string>
+    <string name="audio_tap_to_play">Tap to play, or say play the podcast</string>
+    <string name="audio_downloading">Downloading %1$d%%</string>
+    <!-- 3D model viewer and the /part approval card (ui/ModelViewer.kt) -->
+    <string name="model_viewer_title">3D model</string>
+    <string name="part_render">Render of the part</string>
+    <string name="part_view_3d">View 3D</string>
+    <string name="part_card_label">Part render</string>
+    <string name="model_opening_line">Opening the model.</string>
+    <string name="attach_photo">Attach a photo</string>
+    <plurals name="camera_watch_counter">
+        <item quantity="one">Watching: %1$d frame sent</item>
+        <item quantity="other">Watching: %1$d frames sent</item>
+    </plurals>
+    <plurals name="setup_wake_result">
+        <item quantity="one">Heard it %1$d time in %2$d seconds. Compare with how many times you said it.</item>
+        <item quantity="other">Heard it %1$d times in %2$d seconds. Compare with how many times you said it.</item>
+    </plurals>
+    <plurals name="setup_wake_none">
+        <item quantity="one">Not heard in %1$d second.</item>
+        <item quantity="other">Not heard in %1$d seconds.</item>
+    </plurals>
+    <!-- Privacy: what the assistant can see (v0.79b) -->
+    <string name="settings_head_privacy_sees">What the assistant can see</string>
+    <string name="label_share_alarms_timers">Alarms and timers</string>
+    <string name="label_share_alarms_timers_summary">Lets the assistant read which alarms and timers are set. The list is kept on your server. On by default.</string>
+    <string name="label_share_settings">Settings</string>
+    <string name="label_share_settings_summary">Lets the assistant read which settings are on, so it can answer questions about them. Never the server address or token. On by default.</string>
+    <string name="label_share_contacts">Contacts</string>
+    <string name="label_share_contacts_summary">Lets the assistant look up a name or number in your contacts when you ask. Contacts stay on the phone; only the few matches for that request are sent. Off by default.</string>
+    <string name="share_contacts_denied">Contacts stay off: the contacts permission was not allowed. Allow it in the phone\'s app settings to turn this on.</string>
+    <string name="privacy_summary_see">The assistant can see: %1$s</string>
+    <string name="privacy_summary_not">Not shared: %1$s</string>
+    <string name="privacy_summary_commands_on">Phone commands: all on</string>
+    <string name="privacy_summary_commands_off_all">Phone commands: all off</string>
+    <plurals name="privacy_summary_commands_off">
+        <item quantity="one">Phone commands: on (%1$d off)</item>
+        <item quantity="other">Phone commands: on (%1$d off)</item>
+    </plurals>
+    <string name="privacy_group_actions">phone actions</string>
+    <string name="privacy_group_alarms">alarms and timers</string>
+    <string name="privacy_group_settings">settings</string>
+    <string name="privacy_group_alerts">alerts</string>
+    <string name="privacy_group_contacts">contacts</string>
+    <string name="privacy_group_messages">messages</string>
+    <string name="hint_assistant_personality">How the assistant should talk</string>
+    <string name="label_assistant_personality_summary">Sent to your server with the phone state. For example: short and dry, never chatty. Up to 1000 characters.</string>
+    <string name="hint_about_me">About me</string>
+    <string name="label_about_me_summary">Sent to your server with the phone state, so the assistant knows who it is helping. Up to 1000 characters.</string>
+</resources>

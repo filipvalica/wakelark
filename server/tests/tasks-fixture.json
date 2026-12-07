@@ -1,0 +1,10 @@
+{
+  "_about": "Invented tasks for the v72 Tasks tests. The bridge answers every x-test-run request from this file (WAKELARK_TASKS_TEST_FILE), never the real source. QA owns it; each sort puts a different task first, see the tasks-* tests in tools/cards/catalog.yaml.",
+  "tasks": [
+    {"id": "fx1", "title": "Return the library books", "status": "open", "due": "2026-11-20", "priority": "low", "waiting_on_you": false, "decision": null, "updated": "2026-11-02T09:00:00", "refuse": true},
+    {"id": "fx2", "title": "Repaint the garden shed", "status": "open", "due": "2026-11-21", "priority": "low", "waiting_on_you": false, "decision": null, "updated": "2026-11-01T09:00:00"},
+    {"id": "fx3", "title": "Choose a tile for the bathroom", "status": "open", "due": "2026-12-01", "priority": "low", "waiting_on_you": true, "decision": "Matte tile or gloss tile", "updated": "2026-11-05T09:00:00"},
+    {"id": "fx4", "title": "Pick a paint colour for the porch", "status": "open", "due": "2026-12-15", "priority": "med", "waiting_on_you": true, "decision": "Sage green or slate grey", "updated": "2026-11-10T09:00:00"},
+    {"id": "fx5", "title": "Book the chimney sweep", "status": "open", "due": null, "priority": "high", "waiting_on_you": false, "decision": null, "updated": "2026-11-19T09:00:00"}
+  ]
+}

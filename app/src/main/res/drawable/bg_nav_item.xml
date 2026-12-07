@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A drawer row (ui/NavDrawer.kt): a faint accent pill for the current screen, nothing for the others. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <inset android:insetLeft="12dp" android:insetRight="12dp">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/nav_item_checked_fill" />
+                <corners android:radius="28dp" />
+            </shape>
+        </inset>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

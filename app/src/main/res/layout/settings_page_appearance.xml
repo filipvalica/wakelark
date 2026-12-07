@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingBottom="24dp">
+    <app.wakelark.settings.SettingHeading
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/settings_head_theme" />
+    <RadioGroup
+        android:id="@+id/radio_theme"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <RadioButton
+            android:id="@+id/radio_theme_system"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/theme_system" />
+        <RadioButton
+            android:id="@+id/radio_theme_light"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/theme_light" />
+        <RadioButton
+            android:id="@+id/radio_theme_dark"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/theme_dark" />
+    </RadioGroup>
+    <TextView
+        style="@style/Settings.RowTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/settings_accent_color_title" />
+    <TextView
+        style="@style/Settings.RowSummary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/settings_accent_color_subtitle" />
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:scrollbars="none">
+        <LinearLayout
+            android:id="@+id/accentColorRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="4dp">
+            <View
+                android:id="@+id/swatch_orange"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/swatch_orange"
+                android:clickable="true"
+                android:contentDescription="@string/color_orange"
+                android:focusable="true" />
+            <View
+                android:id="@+id/swatch_blue"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/swatch_blue"
+                android:clickable="true"
+                android:contentDescription="@string/color_blue"
+                android:focusable="true" />
+            <View
+                android:id="@+id/swatch_green"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/swatch_green"
+                android:clickable="true"
+                android:contentDescription="@string/color_green"
+                android:focusable="true" />
+            <View
+                android:id="@+id/swatch_purple"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/swatch_purple"
+                android:clickable="true"
+                android:contentDescription="@string/color_purple"
+                android:focusable="true" />
+            <View
+                android:id="@+id/swatch_red"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/swatch_red"
+                android:clickable="true"
+                android:contentDescription="@string/color_red"
+                android:focusable="true" />
+            <View
+                android:id="@+id/swatch_teal"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/swatch_teal"
+                android:clickable="true"
+                android:contentDescription="@string/color_teal"
+                android:focusable="true" />
+        </LinearLayout>
+    </HorizontalScrollView>
+    <TextView
+        style="@style/Settings.Heading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:tag="heading"
+        android:text="@string/settings_head_chat_format" />
+    <app.wakelark.settings.SwitchRow
+        android:id="@+id/switch_markdown_enabled"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/settings_markdown_title"
+        app:rowSummary="@string/settings_markdown_subtitle" />
+</LinearLayout>

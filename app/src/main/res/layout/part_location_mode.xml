@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <app.wakelark.settings.SettingHeading
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/label_share_location"
+        app:rowInfo="@string/info_location" />
+    <RadioGroup
+        android:id="@+id/radio_location_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <RadioButton
+            android:id="@+id/radio_location_send"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/location_mode_send" />
+        <TextView
+            style="@style/Settings.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp"
+            android:text="@string/location_mode_send_summary" />
+        <RadioButton
+            android:id="@+id/radio_location_ask"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/location_mode_ask" />
+        <TextView
+            style="@style/Settings.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp"
+            android:text="@string/location_mode_ask_summary" />
+        <RadioButton
+            android:id="@+id/radio_location_none"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/location_mode_none" />
+        <TextView
+            style="@style/Settings.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp"
+            android:text="@string/location_mode_none_summary" />
+        <RadioButton
+            android:id="@+id/radio_location_fixed"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/location_mode_fixed" />
+        <TextView
+            android:id="@+id/tv_location_fixed_summary"
+            style="@style/Settings.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp"
+            android:text="@string/location_mode_fixed_summary" />
+    </RadioGroup>
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_pick_fixed_place"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_pick_place" />
+</LinearLayout>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Emulator build only (assembleEmulator; not in the debug APK that ships, not in release): the test
+     hook and the two stand-in speech services tools/emu-smoke.sh drives. An emulator image has no
+     recognizer and no TTS engine. The hook can repoint the app at another server, so only the shell
+     (which holds DUMP) may send to it. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver
+            android:name="app.wakelark.debug.DebugHooks"
+            android:permission="android.permission.DUMP"
+            android:exported="true" />
+
+        <service
+            android:name="app.wakelark.debug.StubRecognitionService"
+            android:exported="true"
+            android:label="Stub recognizer">
+            <intent-filter>
+                <action android:name="android.speech.RecognitionService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name="app.wakelark.debug.StubTtsService"
+            android:exported="true"
+            android:label="Stub TTS">
+            <intent-filter>
+                <action android:name="android.intent.action.TTS_SERVICE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="android.speech.tts" android:resource="@xml/stub_tts_engine" />
+        </service>
+    </application>
+</manifest>

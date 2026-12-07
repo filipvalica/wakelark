@@ -1,0 +1,111 @@
+# Emulator card: run by tools/emu-card.sh (emulator, stub bridge). Format: tools/cardlib.py. Started on v54.
+# Format: tools/cardlib.py. Tests that need a person are not in this repository.
+card: v54
+title: v54 test card
+before: >-
+  install v54, then in Settings, Privacy and data, check that Location for the assistant shows Send when needed.
+
+steps:
+  # ---- phone commands the stub bridge can trigger on the emulator (v52, v53 regressions) ----
+  - id: volume-set
+    title: Volume by voice ends in one result line (v52 step 4)
+    rigs: [emu]
+    say: "set the volume to five"
+    stub_reply: "Okay. [[do: volume to 5]]"
+    expect: {result: {kind: volume, ok: true}}
+  - id: alarm-set-said-whole
+    title: Alarm confirmation is said whole, not letter by letter (v52 step 12)
+    rigs: [emu]
+    say: "set an alarm for 7 am tomorrow"
+    stub_reply: "Okay. [[do: set an alarm for 7 am tomorrow]]"
+    expect: {result: {kind: alarms}, said: "7 AM tomorrow", absent: ['TTS.*"7 a\."']}
+  - id: alarm-list
+    title: List alarms ends in a result line (v52 step 13)
+    rigs: [emu]
+    say: "list my alarms"
+    stub_reply: "Okay. [[do: what alarms do I have]]"
+    expect: {result: {kind: alarms}}
+  - id: alarm-delete
+    title: Delete an alarm by time ends in a result line (v52 step 13, v54 B4)
+    rigs: [emu]
+    say: "delete the 7 am alarm for tomorrow"
+    stub_reply: "Okay. [[do: delete the 7 am alarm]]"
+    expect: {result: {kind: alarms}}
+  - id: open-app-clock
+    title: Open an app by name (v52 step 14)
+    rigs: [emu]
+    say: "open the app called Clock"
+    stub_reply: "Okay. [[do: open Clock]]"
+    expect: {result: {kind: open_app}}
+  - id: screenshot-result-line
+    title: Screenshot ends in a result line (v52 step 16)
+    rigs: [emu]
+    say: "take a screenshot"
+    stub_reply: "Okay. [[do: look at my screen]]"
+    expect: {result: {kind: screenshot}}
+    timeout: 30
+  - id: take-photo-result-line
+    title: Take a photo ends in a result line
+    rigs: [emu]
+    say: "take a photo"
+    stub_reply: "Okay. [[do: take a photo]]"
+    expect: {result: {kind: photo}}
+    timeout: 45
+  - id: camera-mode-on
+    title: Camera mode switches on
+    rigs: [emu]
+    say: "camera mode"
+    stub_reply: "Okay. [[do: camera mode]]"
+    expect: {result: {kind: camera_mode, ok: true}, said: "Camera on"}
+    timeout: 45
+  - id: look-burst-result-line
+    title: Take a look at this ends in one result line, never a silent timeout (round 2 lane E 1, 2)
+    rigs: [emu]
+    say: "take a look at this"
+    stub_reply: "Okay. [[do: take a look at this, what is this]]"
+    expect: {result: {kind: ".+"}}
+    timeout: 60
+    note: the emulator camera is a fixed scene; the burst timing and distinct-frame rules are JVM table tests, and the tester checks the pan at a shelf
+  - id: open-setting-exact
+    title: Open a setting by its name (v52 step 17)
+    rigs: [emu]
+    say: "take me to the setting Cue style"
+    stub_reply: "Opening it. [[do: open setting Cue style]]"
+    expect: {result: {kind: open_setting, ok: true}, said: "Cue style"}
+  - id: open-setting-sounds-like
+    title: A sound-alike name still finds the setting (round 2 lane F 1)
+    rigs: [emu]
+    say: "take me to the setting Hue style preferences"
+    stub_reply: "Opening it. [[do: open setting Hue style preferences]]"
+    expect: {result: {kind: open_setting, ok: true}, said: "Cue style"}
+  - id: setting-never-becomes-navigation
+    title: A settings request is never turned into a Maps destination (round 2 lane F 2)
+    rigs: [emu]
+    say: "take me to the setting Cue style"
+    stub_reply: "Sure, taking you to the setting Cue style. [[do: navigate to the setting Cue style]]"
+    expect: {result: {kind: "(?!navigation).*"}}
+  - id: blank-recognizer-cue
+    title: A blank recognizer result plays the missed cue and logs it (v54 B3, round 2 lane E 3)
+    rigs: [emu]
+    stt: empty
+    say: "tell me a joke"
+    expect: {log: ['(?i)blank']}
+    timeout: 15
+  # ---- the mark notification (round 2 lane G 3) ----
+  - id: testmark-notification-shows
+    title: A card step reply shows the Pass, Fail, Skip notification
+    rigs: [emu]
+    wake: "no"
+    hooks:
+      - {cmd: reply, text: "v54: 3 steps. Step 1 of 3: Say hello. Expect a reply."}
+    expect: {log: ['TestMark: mark notification: Show']}
+    timeout: 8
+  - id: testmark-tap-posts-mark
+    title: Tapping Pass sends the mark to the bridge and moves to the next step
+    rigs: [emu]
+    wake: "no"
+    hooks:
+      - {cmd: reply, text: "v54: 3 steps. Step 1 of 3: Say hello. Expect a reply."}
+      - {cmd: tap, result: pass}
+    expect: {log: ['TestMark: mark tapped: pass', 'TestMark: mark pass sent: HTTP 200']}
+    timeout: 15

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_apps">Music and apps</string>
+    <string name="apps_notification_public">Your request is ready</string>
+    <string name="apps_notification_text">Tap to start it.</string>
+    <string name="apps_notification_action">Start</string>
+    <string name="open_apps_title">Apps Isaac can open</string>
+    <string name="open_apps_summary">The apps Isaac may open for you. This does not choose which app plays music, and calls and texts are not affected.</string>
+    <string name="music_app_title">Music app for play commands</string>
+    <string name="music_app_auto">Automatic (the app with a player open)</string>
+    <string name="music_app_summary">Plays when you ask to play something without naming an app. Say an app\'s name to use another one just once. Which apps Isaac may open is set separately.</string>
+</resources>

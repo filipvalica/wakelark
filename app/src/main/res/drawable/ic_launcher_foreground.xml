@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Launcher icon foreground: the colour version.
+    Drawn for this project (2026-10-29): a lark in song with two sound waves leaving its beak.
+    The artwork is scaled to 80% about its centre so all of it stays inside the 66 dp circle that
+    every launcher mask keeps. The eye is a hole in the body path (even-odd), so it shows the
+    background and needs no second colour. Same license as the app.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="57"
+        android:pivotY="54.5"
+        android:scaleX="0.80"
+        android:scaleY="0.80"
+        android:translateX="-3"
+        android:translateY="-0.5">
+        <path
+            android:fillColor="#FF1F3A5F"
+            android:fillType="evenOdd"
+            android:pathData="M46,44 C50,38 58,37 64,41 C68,44 69,50 66,55 C70,62 66,72 56,76 C48,79 38,76 31,70 L24,74 L28,63 C30,54 38,48 46,44 Z M58.2,46 A1.8,1.8 0 1,0 61.8,46 A1.8,1.8 0 1,0 58.2,46 Z" />
+        <path
+            android:fillColor="#FF1F3A5F"
+            android:pathData="M66,43 L77,42 L67,48 Z" />
+        <path
+            android:fillColor="#FF1F3A5F"
+            android:pathData="M66,50 L76,52 L66,53 Z" />
+        <path
+            android:pathData="M47,41 L42,34 M52,39 L49,31 M57,38 L56,30"
+            android:strokeColor="#FF1F3A5F"
+            android:strokeWidth="2.2"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M82,38 A12,12 0 0 1 82,56"
+            android:strokeColor="#FFC75C1A"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round" />
+        <path
+            android:pathData="M87,33 A19,19 0 0 1 87,61"
+            android:strokeColor="#FFC75C1A"
+            android:strokeWidth="2.6"
+            android:strokeLineCap="round" />
+    </group>
+</vector>

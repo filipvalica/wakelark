@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Header: the audio route next to the server status. -->
+    <string name="audio_route_description">Audio goes to %1$s</string>
+
+    <!-- Settings search and "take me to that setting". -->
+    <string name="settings_search_hint">Search settings</string>
+    <string name="settings_search_none">No setting matches that.</string>
+    <string name="settings_search_clear">Clear search</string>
+    <string name="settings_result_in_page">In %1$s</string>
+    <string name="settings_value_on">On</string>
+    <string name="settings_value_off">Off</string>
+    <string name="settings_value_none">None</string>
+    <string name="settings_value_all">All apps</string>
+    <plurals name="settings_value_n_off">
+        <item quantity="one">%1$d app turned off</item>
+        <item quantity="other">%1$d apps turned off</item>
+    </plurals>
+
+</resources>

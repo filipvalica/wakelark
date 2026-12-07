@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Settings: a list of categories (page_hub), each opening a page in the same scroll view
+  (settings_page_*.xml). SettingsActivity shows one at a time; the toolbar's arrow and the
+  system back go from a page to the list. Android's settings guidance: an overview with the
+  current values, small groups, a page per group (15 or more settings), no Save button.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/settings_toolbar"
+        style="@style/Widget.Material3.Toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="?android:attr/colorBackground"
+        app:navigationContentDescription="@string/nav_open"
+        app:navigationIcon="@drawable/ic_menu_lines"
+        app:navigationIconTint="?attr/colorOnSurface"
+        app:titleTextColor="?attr/colorOnSurface" />
+
+    <ScrollView
+        android:id="@+id/settings_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/page_hub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="24dp" />
+
+            <include
+                android:id="@+id/page_permissions"
+                layout="@layout/settings_page_permissions"
+                android:visibility="gone" />
+            <include
+                android:id="@+id/page_assistant"
+                layout="@layout/settings_page_assistant"
+                android:visibility="gone" />
+            <include
+                android:id="@+id/page_wake"
+                layout="@layout/settings_page_wake"
+                android:visibility="gone" />
+            <include
+                android:id="@+id/page_listening"
+                layout="@layout/settings_page_listening"
+                android:visibility="gone" />
+            <include
+                android:id="@+id/page_speech"
+                layout="@layout/settings_page_speech"
+                android:visibility="gone" />
+            <include
+                android:id="@+id/page_messages"
+                layout="@layout/settings_page_messages"
+                android:visibility="gone" />
+            <include
+                android:id="@+id/page_privacy"
+                layout="@layout/settings_page_privacy"
+                android:visibility="gone" />
+            <include
+                android:id="@+id/page_confirmations"
+                layout="@layout/settings_page_confirmations"
+                android:visibility="gone" />
+            <include
+                android:id="@+id/page_cue_sounds"
+                layout="@layout/settings_page_cue_sounds"
+                android:visibility="gone" />
+            <include
+                android:id="@+id/page_appearance"
+                layout="@layout/settings_page_appearance"
+                android:visibility="gone" />
+            <include
+                android:id="@+id/page_diagnostics"
+                layout="@layout/settings_page_diagnostics"
+                android:visibility="gone" />
+            <include
+                android:id="@+id/page_about"
+                layout="@layout/settings_page_about"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

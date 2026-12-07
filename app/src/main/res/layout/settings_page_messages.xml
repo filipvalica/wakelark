@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingBottom="24dp">
+    <TextView
+        style="@style/Settings.Heading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:tag="heading"
+        android:text="@string/settings_head_reading" />
+    <app.wakelark.settings.SwitchRow
+        android:id="@+id/switch_read_aloud"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/label_read_aloud"
+        app:rowSummary="@string/label_read_aloud_summary" />
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_read_apps"
+        style="?attr/materialButtonOutlinedStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/btn_read_apps" />
+    <app.wakelark.settings.SwitchRow
+        android:id="@+id/switch_mark_read"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/label_mark_read"
+        app:rowSummary="@string/label_mark_read_summary" />
+    <app.wakelark.settings.SwitchRow
+        android:id="@+id/switch_show_message_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/label_show_message_text"
+        app:rowSummary="@string/label_show_message_text_summary" />
+</LinearLayout>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Wakelark" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/surface_variant_light</item>
+        <item name="colorOnPrimaryContainer">@color/text_primary_light</item>
+        <!-- One accent: radios, switches and sliders follow the chosen accent (unslop pass, v0.81: they were blue and green). -->
+        <item name="colorSecondary">?attr/colorPrimary</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSecondaryContainer">@color/voice_idle_bg</item>
+        <item name="colorOnSecondaryContainer">@color/text_primary_light</item>
+        <item name="colorTertiary">@color/success</item>
+        <item name="colorOnTertiary">@color/white</item>
+        <item name="android:colorBackground">@color/background_light</item>
+        <item name="colorOnBackground">@color/text_primary_light</item>
+        <item name="colorSurface">@color/surface_light</item>
+        <item name="colorOnSurface">@color/text_primary_light</item>
+        <item name="colorSurfaceVariant">@color/surface_variant_light</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary_light</item>
+        <item name="accentSurface">@color/surface_variant_light</item>
+        <item name="accentInputSurface">@color/input_group_surface</item>
+        <item name="accentPillSurface">@color/voice_idle_bg</item>
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/white</item>
+        <item name="android:textColorPrimary">@color/text_primary_light</item>
+        <item name="android:textColorSecondary">@color/text_secondary_light</item>
+        <item name="android:statusBarColor">@color/background_light</item>
+        <item name="android:navigationBarColor">@color/background_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <!-- Dark back, home and recents icons on the light bar (row 2026-11-23 11:10: they were light grey on near-white).
+             API 27 and up; on API 26 the bar keeps light icons. -->
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+            <!-- Material 3 Expressive slider (Small): thicker track, tall bar handle. -->
+        <item name="sliderStyle">@style/Widget.Material3Expressive.Slider.Small</item>
+    </style>
+
+    <!-- Accent color overlays: colorPrimary plus the three tinted surfaces (accent_* colors, a dark set in values-night), laid over every activity's theme by WakelarkApp (AccentTheme). -->
+    <!-- Transparent host for the just-in-time permission question. -->
+    <style name="Theme.Wakelark.Prompt" parent="Theme.Wakelark">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:backgroundDimEnabled">false</item>
+    </style>
+
+    <style name="Theme.Wakelark.Overlay.Orange" parent="">
+        <item name="colorPrimary">#C75C1A</item>
+    </style>
+    <style name="Theme.Wakelark.Overlay.Blue" parent="">
+        <item name="colorPrimary">#1565C0</item>
+        <item name="accentSurface">@color/accent_blue_circle</item>
+        <item name="accentInputSurface">@color/accent_blue_input</item>
+        <item name="accentPillSurface">@color/accent_blue_pill</item>
+    </style>
+    <style name="Theme.Wakelark.Overlay.Green" parent="">
+        <item name="colorPrimary">#2E7D32</item>
+        <item name="accentSurface">@color/accent_green_circle</item>
+        <item name="accentInputSurface">@color/accent_green_input</item>
+        <item name="accentPillSurface">@color/accent_green_pill</item>
+    </style>
+    <style name="Theme.Wakelark.Overlay.Purple" parent="">
+        <item name="colorPrimary">#7B1FA2</item>
+        <item name="accentSurface">@color/accent_purple_circle</item>
+        <item name="accentInputSurface">@color/accent_purple_input</item>
+        <item name="accentPillSurface">@color/accent_purple_pill</item>
+    </style>
+    <style name="Theme.Wakelark.Overlay.Red" parent="">
+        <item name="colorPrimary">#C62828</item>
+        <item name="accentSurface">@color/accent_red_circle</item>
+        <item name="accentInputSurface">@color/accent_red_input</item>
+        <item name="accentPillSurface">@color/accent_red_pill</item>
+    </style>
+    <style name="Theme.Wakelark.Overlay.Teal" parent="">
+        <item name="colorPrimary">#00838F</item>
+        <item name="accentSurface">@color/accent_teal_circle</item>
+        <item name="accentInputSurface">@color/accent_teal_input</item>
+        <item name="accentPillSurface">@color/accent_teal_pill</item>
+    </style>
+    <!-- The chat box's round icon buttons (attach, camera, mic, send): one size, one icon size. -->
+    <style name="ChatBarButton">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="btn_calibrate_wake">Calibrate wake for this setup</string>
+    <string name="btn_calibrate_wake_summary">Only when parked. Stay quiet for five seconds, then say the wake word five times. The result is kept for this setup (phone mic, earbuds or car) and used whenever the on-device listener starts. You can also say \"calibrate the wake word\".</string>
+</resources>

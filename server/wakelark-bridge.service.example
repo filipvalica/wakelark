@@ -1,0 +1,33 @@
+# systemd user unit for the bridge. `python3 -m wakelark_bridge setup` installs a copy of this
+# with your paths filled in. By hand instead:
+#   mkdir -p ~/.config/systemd/user
+#   cp wakelark-bridge.service.example ~/.config/systemd/user/wakelark-bridge.service
+#   (edit WorkingDirectory, PATH, ExecStartPre and ExecStart below)
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now wakelark-bridge
+#   loginctl enable-linger "$USER"     # keep it running when you are logged out
+# Logs: journalctl --user -u wakelark-bridge -f   (and <log folder>/bridge.log)
+
+[Unit]
+Description=Voice app bridge to Claude Code
+# Wait for the network, so a Tailscale bind address exists. If the bridge starts before
+# tailscaled has its address, Restart= below retries it.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# The repo's server/ folder.
+WorkingDirectory=%h/wakelark/server
+# User units do not get your login shell's PATH, so `claude` in ~/.local/bin would not be
+# found without this line.
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+# The program must be Python 3.11 or later: point it at a newer interpreter if /usr/bin/python3
+# is older (python3 --version). The settings come from server/.env (the --env-file path).
+ExecStartPre=/usr/bin/python3 -m wakelark_bridge --env-file %h/wakelark/server/.env --check
+ExecStart=/usr/bin/python3 -m wakelark_bridge --env-file %h/wakelark/server/.env
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

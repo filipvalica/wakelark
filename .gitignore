@@ -1,0 +1,35 @@
+.gradle/
+app/build/
+local.properties
+test-artifacts/
+.claude/
+*.apk
+app/libs/*.aar
+
+# The bridge config holds the API token.
+server/.env
+# This install's reach (paths, folders, properties) for the voice session. The example file is the public one.
+server/capabilities.md
+__pycache__/
+.pytest_cache/
+
+# Signing keys never go in the repo.
+*.jks
+*.keystore
+
+# Release gate findings file (local notes for the maintainer)
+RELEASE-GATE.md
+
+build.log
+*.pem
+keystore.properties
+.env
+
+# Added by the export: general build and secret hygiene.
+build/
+*.aab
+*.log
+.env
+RELEASE-GATE.md
+keystore.properties
+google-services.json

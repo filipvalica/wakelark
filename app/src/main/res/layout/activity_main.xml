@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Header in the style of the Claude app: no colour band, the title centred with a
+         small status line under it (connection, latency, voice state). The accent colour is
+         kept for the user's bubbles and the send button only. The three
+         status TextViews keep their ids because MainActivity drives them. -->
+    <LinearLayout
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="8dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- Opens the side drawer (ui/NavDrawer.kt): every screen, Settings, Help, New session. -->
+        <ImageButton
+            android:id="@+id/btnDrawer"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/nav_open"
+            android:padding="12dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_menu_lines"
+            app:tint="?android:attr/textColorPrimary" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <!-- v67: no app name and version here; they are in the drawer's header (ui/NavDrawer.kt) and the start toast. -->
+            <TextView
+                android:id="@+id/tvTestMode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/test_mode_description"
+                android:text="@string/test_mode_label"
+                android:textColor="@color/status_unknown_text"
+                android:textSize="11sp"
+                android:fontFamily="sans-serif-medium"
+                android:visibility="gone" />
+
+            <!-- The active skill profile (api/Profiles): a slower, costlier model is answering. -->
+            <TextView
+                android:id="@+id/tvProfile"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:textColor="?android:attr/textColorPrimary"
+                android:textSize="12sp"
+                android:fontFamily="sans-serif-medium"
+                android:visibility="gone"
+                tools:text="mycoach" />
+
+            <LinearLayout
+                android:id="@+id/statusBar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:importantForAccessibility="yes"
+                android:contentDescription="@string/status_region"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvConnectionStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:maxLines="1"
+                    android:text="@string/connection_badge_connecting"
+                    android:textColor="@color/status_unknown_text"
+                    android:textSize="12sp"
+                    tools:text="Live" />
+
+                <TextView
+                    android:id="@+id/tvAudioRoute"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:maxWidth="110dp"
+                    android:textColor="@color/status_connected_text"
+                    android:textSize="12sp"
+                    tools:text="Example Buds" />
+
+                <TextView
+                    android:id="@+id/tvLatency"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:maxLines="1"
+                    android:textColor="@color/latency_text"
+                    android:textSize="12sp"
+                    tools:text="164 ms" />
+
+                <TextView
+                    android:id="@+id/tvVoiceChip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:maxLines="1"
+                    android:text="@string/voice_mode_armed"
+                    android:textColor="@color/voice_idle_text"
+                    android:textSize="12sp"
+                    tools:text="Armed" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Balances the menu button so the status line stays centred. -->
+        <View
+            android:id="@+id/toolbarSpacer"
+            android:layout_width="48dp"
+            android:layout_height="1dp" />
+
+    </LinearLayout>
+
+    <include
+        android:id="@+id/old_app_notice"
+        layout="@layout/part_old_app_notice"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvMessages"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingTop="12dp"
+        android:paddingBottom="8dp"
+        android:scrollbars="vertical"
+        app:layout_constraintTop_toBottomOf="@id/old_app_notice"
+        app:layout_constraintBottom_toTopOf="@id/inputContainer"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        tools:listitem="@layout/item_message_assistant" />
+
+    <LinearLayout
+        android:id="@+id/emptyStateContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingHorizontal="32dp"
+        android:visibility="visible"
+        app:layout_constraintTop_toTopOf="@id/rvMessages"
+        app:layout_constraintBottom_toBottomOf="@id/rvMessages"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <FrameLayout
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@drawable/bg_empty_state_icon">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/empty_state_icon_desc"
+                android:src="@android:drawable/ic_dialog_email"
+                app:tint="?attr/colorPrimary" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvEmptyHeadline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center"
+            android:text="@string/empty_state_headline"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textSize="20sp"
+            android:fontFamily="sans-serif-medium" />
+
+        <TextView
+            android:id="@+id/tvEmptyHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="@string/empty_state_subtext"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tvEmptyVoiceHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_latency_badge"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:text="@string/empty_state_voice_on"
+            android:textColor="@color/latency_text"
+            android:textSize="13sp"
+            tools:text="Voice mode is ready. Say your wake phrase or tap the mic to speak." />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/inputContainer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_input_group"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginBottom="8dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="10dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/tvAttachment"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_latency_badge"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="6dp"
+            android:textColor="@color/latency_text"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <EditText
+            android:id="@+id/etInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@android:color/transparent"
+            android:hint="@string/input_hint"
+            android:imeOptions="actionSend"
+            android:importantForAutofill="no"
+            android:inputType="textMultiLine"
+            android:maxLines="6"
+            android:minHeight="56dp"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp"
+            android:textColor="?android:attr/textColorPrimary"
+            android:textColorHint="?android:attr/textColorHint"
+            android:textSize="16sp"
+            tools:ignore="LabelFor" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnVoiceMode"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="48dp"
+                android:background="@drawable/bg_voice_mode_on"
+                android:contentDescription="@string/voice_mode_toggle"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:minWidth="0dp"
+                android:minHeight="48dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:paddingHorizontal="10dp"
+                android:text="@string/voice_mode_armed"
+                android:textAllCaps="false"
+                android:textColor="@color/voice_idle_text"
+                android:textSize="13sp"
+                android:fontFamily="sans-serif-medium"
+                app:backgroundTint="@null"
+                app:cornerRadius="18dp"
+                app:icon="@drawable/ic_set_volume_up"
+                app:iconGravity="textStart"
+                app:iconPadding="8dp"
+                app:iconSize="24dp"
+                app:iconTint="@color/voice_idle_text" />
+
+            <!-- One icon family (Material, 24 dp) at one size on one 48 dp shape (v68: the bar mixed four old built-in icons at
+                 different sizes; style ChatBarButton). -->
+            <ImageButton
+                android:id="@+id/btnAttach"
+                style="@style/ChatBarButton"
+                android:background="@drawable/bg_latency_badge"
+                android:contentDescription="@string/attach_photo"
+                android:src="@drawable/ic_chat_image"
+                app:tint="@color/latency_text" />
+
+            <!-- Camera mode: the live camera while talking (camera/CameraActivity.kt). -->
+            <ImageButton
+                android:id="@+id/btnCameraMode"
+                style="@style/ChatBarButton"
+                android:background="@drawable/bg_latency_badge"
+                android:contentDescription="@string/camera_mode"
+                android:src="@drawable/ic_set_camera"
+                app:tint="@color/latency_text" />
+
+            <ImageButton
+                android:id="@+id/btnMic"
+                style="@style/ChatBarButton"
+                android:background="@drawable/bg_latency_badge"
+                android:contentDescription="@string/mic"
+                android:src="@drawable/ic_set_mic"
+                app:tint="@color/latency_text" />
+
+            <ImageButton
+                android:id="@+id/btnSend"
+                style="@style/ChatBarButton"
+                android:background="@drawable/bg_send_button"
+                android:contentDescription="@string/send"
+                android:src="@drawable/ic_chat_send"
+                app:tint="@android:color/white" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest an idea
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that you cannot do today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: What would you like to happen?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do instead
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where would it live
+      options:
+        - The Android app
+        - The server bridge
+        - A Claude Code skill
+        - Not sure

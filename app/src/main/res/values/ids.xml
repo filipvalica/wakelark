@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- View tags kept by ui/AssistantNameUi: a label's original text and what was last written. -->
+    <item name="tag_assistant_text" type="id" />
+    <item name="tag_assistant_keep" type="id" />
+    <item name="tag_assistant_hint" type="id" />
+    <!-- Settings search highlight (settings/SettingsNavigator): the row's own background while the tint shows. -->
+    <item name="tag_highlight_original" type="id" />
+</resources>

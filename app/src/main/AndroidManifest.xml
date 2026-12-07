@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- Granted only over adb (pm grant); lets the app restore screen access an update switched off (ScreenAccessRestore). -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- "Take a photo" / "take a look at this" from a mounted phone, screen off. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.CALL_PHONE" />
+    <!-- acceptRingingCall (calls/Dialer.kt). Was the non-existent ANSWER_PHONE_COMMANDS until 2026-10-29. -->
+    <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- An alarm that rings with the phone locked wakes the screen (timers/TimerManager.showDone). -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Timers ring on time with the screen off. USE_EXACT_ALARM is granted at install on
+         Android 13+; older versions use SCHEDULE_EXACT_ALARM. -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
+    <!-- "Remember where I parked": one fix when asked, never tracked; the location service type lets
+         that fix come in with the app in the background. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
+
+    <!-- Directions by voice: Android 11+ hides other apps unless they are named here. -->
+    <queries>
+        <package android:name="com.google.android.apps.maps" />
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <!-- Play by name and "open <app>": the audio apps in play/MusicServices.kt (a test keeps this list in step), any app that
+         answers play-from-search, and launcher apps by label. No broad package access. -->
+    <queries>
+        <package android:name="com.google.android.apps.youtube.music" />
+        <package android:name="com.spotify.music" />
+        <package android:name="com.amazon.mp3" />
+        <package android:name="com.apple.android.music" />
+        <package android:name="com.pandora.android" />
+        <package android:name="deezer.android.app" />
+        <package android:name="com.aspiro.tidal" />
+        <package android:name="com.soundcloud.android" />
+        <package android:name="com.google.android.youtube" />
+        <package android:name="au.com.shiftyjelly.pocketcasts" />
+        <package android:name="com.bambuna.podcastaddict" />
+        <package android:name="com.audible.application" />
+        <package android:name="com.overdrive.mobile.android.mediaconsole" />
+        <intent>
+            <action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <!-- Lets the app see whether the project's earlier app is installed (setup/OldAppNotice.kt). -->
+    <queries>
+        <package android:name="com.isaacvoice.app" />
+    </queries>
+    <!-- The speech engines (Android 11 package visibility): without these the app cannot bind
+         Google TTS on a phone where it is not a system-visible engine, and TextToSpeech init
+         fails with -1 (Pixel 2, row 2026-11-23 12:50). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".WakelarkApp"
+        android:allowBackup="false"
+        android:largeHeap="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:extractNativeLibs="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:theme="@style/Theme.Wakelark">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.Wakelark">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- "Share to the assistant" from the gallery, a screenshot, or any app with a photo. -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
+        <!-- The earbud, headset or car voice button (button/VoiceButton.kt). Invisible; shown over
+             the lock screen only long enough to hand the press to VoiceService. -->
+        <activity
+            android:name=".button.VoiceButtonActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:launchMode="singleInstance"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VOICE_COMMAND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.ASSIST" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.speech.action.VOICE_SEARCH_HANDS_FREE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Reads message notifications and replies through their Reply button (texts, WhatsApp...). -->
+        <service
+            android:name=".texts.MessageListener"
+            android:exported="true"
+            android:label="@string/message_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Camera mode: the live camera while talking to the assistant. Turning the phone (a tripod in
+             landscape) must not restart the screen, which would end camera mode. -->
+        <activity
+            android:name=".camera.CameraActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:label="@string/camera_mode"
+            android:theme="@style/Theme.Wakelark" />
+
+        <!-- Settings and Setup keep a running connection or wake test across rotation: no restart (v43). -->
+        <activity
+            android:name=".settings.SettingsActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:label="@string/settings"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- Guided setup (setup/SetupActivity.kt): first launch, and Settings, "Run setup again". -->
+        <activity
+            android:name=".setup.SetupActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:label="@string/setup_title"
+            android:windowSoftInputMode="adjustResize"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- The just-in-time permission question (setup/PermissionPromptActivity.kt): transparent, answered and gone. -->
+        <activity
+            android:name=".setup.PermissionPromptActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
+            android:theme="@style/Theme.Wakelark.Prompt" />
+
+        <!-- Fixed place for "Location for the assistant" (location/PlacePickerActivity.kt): a map page in assets/picker. -->
+        <activity
+            android:name=".location.PlacePickerActivity"
+            android:exported="false"
+            android:label="@string/picker_title"
+            android:parentActivityName=".settings.SettingsActivity" />
+
+        <activity
+            android:name=".settings.DevicesActivity"
+            android:exported="false"
+            android:label="@string/devices_title"
+            android:parentActivityName=".settings.SettingsActivity" />
+
+        <activity
+            android:name=".settings.PhoneCommandsActivity"
+            android:exported="false"
+            android:label="@string/phone_commands_title"
+            android:parentActivityName=".settings.SettingsActivity" />
+
+        <!-- Alarms & timers: Wakelark's own alarms, timers, reminders and the stopwatch (ui/AlarmsTimersActivity.kt). -->
+        <activity
+            android:name=".ui.AlarmsTimersActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- Alerts from the server, the last week (alerts/AlertsActivity.kt). -->
+        <activity
+            android:name=".alerts.AlertsActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- The ringing alarm (alarms/AlarmRingActivity.kt): over the lock screen, Snooze and Stop. -->
+        <activity
+            android:name=".alarms.AlarmRingActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="singleInstance"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true"
+            android:theme="@style/Theme.Wakelark" />
+
+        <!-- Skills: the server's profiles; a tap makes one active (ui/SkillsActivity.kt, api/Profiles.kt). -->
+        <activity
+            android:name=".ui.SkillsActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- Tasks: the server's task source, shown only when it is set up (ui/TasksActivity.kt, api/Tasks.kt). -->
+        <activity
+            android:name=".ui.TasksActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <!-- The 3D CAD viewer in a WebView, opened by [[do: show model <url>]] or a /part card (ui/ModelViewer.kt). -->
+        <activity
+            android:name=".ui.ModelViewerActivity"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <activity
+            android:name=".ui.HelpActivity"
+            android:exported="false"
+            android:label="@string/help_title"
+            android:parentActivityName=".ui.MainActivity" />
+
+        <service
+            android:name=".service.VoiceService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="microphone|camera|location" />
+
+        <!-- Screenshots by voice ("look at my screen"). Takes a screenshot when asked and nothing else. -->
+        <service
+            android:name=".screenshot.ScreenshotService"
+            android:exported="false"
+            android:label="@string/screenshot_service_label"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/screenshot_service" />
+        </service>
+
+        <receiver
+            android:name=".timers.TimerReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".alerts.AlertCenter$AnswerReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".alerts.AlertCenter$ReplyReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".testmark.TestMarkReceiver"
+            android:exported="false" />
+
+        <!-- Test mode for the desk test rig. Only the adb shell can send to it: it holds DUMP, apps do not. No intent filter. -->
+        <receiver
+            android:name=".testmode.TestModeReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+
+        <receiver
+            android:name=".service.BootReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.NEXT_ALARM_CLOCK_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+
+</manifest>

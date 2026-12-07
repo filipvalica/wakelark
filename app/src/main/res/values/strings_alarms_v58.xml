@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alarms_timers_title">Alarms &amp; timers</string>
+    <string name="alarms_timers_empty">No alarms or timers</string>
+    <string name="alarms_timers_note">Wakelark\'s own alarms, timers and stopwatch. Alarms set in the Clock app are managed there.</string>
+    <string name="alarms_timers_icon_alarm">Alarm</string>
+    <string name="alarms_timers_icon_timer">Timer</string>
+    <string name="alarms_timers_icon_reminder">Reminder</string>
+    <string name="alarms_timers_icon_stopwatch">Stopwatch</string>
+    <string name="alarms_timers_stop_stopwatch">Stop the stopwatch</string>
+    <string name="alarms_timers_lap_stopwatch">Mark a lap</string>
+    <string name="alarms_timers_deleted">Deleted</string>
+</resources>

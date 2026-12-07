@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="status_bar_surface">#211915</color>
+    <color name="status_chip_text">#D7C4B7</color>
+    <color name="status_connected_bg">#1C3220</color>
+    <color name="status_connected_text">#8FD097</color>
+    <color name="status_connecting_bg">#3A2C11</color>
+    <color name="status_connecting_text">#F0C773</color>
+    <color name="status_error_bg">#3C1E1D</color>
+    <color name="status_error_text">#F29A93</color>
+    <color name="status_unknown_bg">#2B221D</color>
+    <color name="status_unknown_text">#D2BCAF</color>
+
+    <color name="voice_idle_bg">#2E2521</color>
+    <color name="voice_idle_text">#D0BBB0</color>
+    <color name="voice_listening_bg">#482422</color>
+    <color name="voice_listening_text">#F2A59B</color>
+    <color name="voice_thinking_bg">#433110</color>
+    <color name="voice_thinking_text">#EBC36E</color>
+    <color name="voice_speaking_bg">#213423</color>
+    <color name="voice_speaking_text">#9BD3A0</color>
+    <color name="voice_error_bg">#382343</color>
+    <color name="voice_error_text">#D0A4E8</color>
+    <color name="voice_off_bg">#43362F</color>
+    <color name="voice_off_text">#D0BDB1</color>
+
+    <color name="input_field_surface">#211A16</color>
+    <color name="input_field_stroke">#493A33</color>
+    <color name="input_group_surface">#251D19</color>
+    <color name="composer_action_bg">#312722</color>
+
+    <color name="chat_bubble_assistant_bg">#231C18</color>
+    <color name="chat_bubble_assistant_text">#F4ECE7</color>
+    <color name="chat_bubble_user_bg">#D17333</color>
+    <color name="chat_bubble_user_text">#FFFFFFFF</color>
+    <color name="chat_bubble_meta_text">#B59F92</color>
+    <color name="chat_typing_dot">#C4AE9F</color>
+    <color name="latency_badge_bg">#2B221D</color>
+    <color name="latency_text">#CFBAAE</color>
+
+    <!-- Tints of each accent for the empty-state circle, message box and voice-mode pill (AccentTheme overlays). -->
+    <color name="accent_blue_input">#151D26</color>
+    <color name="accent_blue_pill">#242F3C</color>
+    <color name="accent_green_input">#181F18</color>
+    <color name="accent_green_pill">#273228</color>
+    <color name="accent_purple_input">#1F1623</color>
+    <color name="accent_purple_pill">#322537</color>
+    <color name="accent_red_input">#271717</color>
+    <color name="accent_red_pill">#3C2626</color>
+    <color name="accent_teal_input">#132021</color>
+    <color name="accent_teal_pill">#213335</color>
+</resources>

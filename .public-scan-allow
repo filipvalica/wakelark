@@ -1,0 +1,40 @@
+# Tightened for the public repo (release kit, 2026-11-05). Every line is an exact documented value.
+# Loopback and the wildcard bind address.
+^127\.0\.0\.1$
+^0\.0\.0\.0$
+# Documentation-style addresses used in tests and help text.
+^192\.168\.1\.(20|50)$
+^100\.64\.0\.[0-9]$
+^100\.101\.102\.103$
+# Example email addresses.
+@example\.(com|org)$
+# Fictional phone numbers (NANP 555-0100 to 555-0199) in speech tests.
+^(\(?\d{3}\)?[ -]?)?555[ -]?01\d\d$
+^5555550147$
+# Server tests: fake API keys that check a key never leaks.
+path: server/tests/test_config_and_prompt.py
+path: server/tests/test_turns.py
+# Leaflet 1.9.4 vendor bundle (minified numbers read as phone numbers).
+path: app/src/main/assets/picker/leaflet.js
+# Range-boundary fixtures: private-range edge cases (172.15, 172.32, 100.63, 100.128, 8.8.8.8) and 10.0.0.x.
+path: app/src/test/java/app/wakelark/settings/SettingsUrlTest.kt
+path: app/src/test/java/app/wakelark/api/ApiErrorKindTest.kt
+# Added 2026-11-21: the same fictional 555-01xx numbers written with a +1 country code (call and message tests).
+^\+1[ -]?(\d{3}[ -]?)?555[ -]?01\d\d$
+# Test-only private addresses in the photo viewer and rig tests.
+^10\.0\.0\.[15]$
+path: server/tests/test_http.py
+path: server/tests/test_phonestate.py
+# The repo owner's handle in clone and release URLs (only while the repo lives at github.com/filipvalica).
+(?i)^filip$
+(?i)^valica$
+# Added 2026-12-03: licence and tested-phone names (README), and Kotlin labelled this (this@VoiceService.x), which reads as an email address.
+^Apache$
+^Samsung$
+^this@\w+\.\w+$
+# Added 2026-12-03: ordinary words the work-term rule also matches. Phase 4 is a step of the camera build plan (v62);
+# Shell is a fuel station in a navigation example; Zelda is an invented contact in a call test; Neptune is the planet in a long-answer test.
+(?i)^phase 4$
+^Shell$
+^Zelda$
+^Neptune$

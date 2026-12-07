@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="settings_warning_text">#8F4F00</color>
+
+    <!-- A group heading inside a Settings page: small, in the accent colour, with room above. -->
+    <style name="Settings.Heading" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:paddingTop">24dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+    <style name="Settings.RowTitle" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+    </style>
+    <style name="Settings.RowSummary" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+    </style>
+    <!-- Test results and helper lines under a control. -->
+    <style name="Settings.Note" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+    </style>
+</resources>

@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick a place</title>
+<link rel="stylesheet" href="leaflet.css">
+<style>
+  html, body { margin: 0; height: 100%; font-family: sans-serif; background: #fff; color: #111; }
+  #bar { display: flex; gap: 6px; padding: 8px; box-sizing: border-box; }
+  #bar input { flex: 1; min-width: 0; font-size: 16px; padding: 8px; }
+  button { font-size: 16px; padding: 8px 12px; }
+  #map { position: absolute; top: 56px; bottom: 96px; left: 0; right: 0; }
+  #foot { position: absolute; bottom: 0; left: 0; right: 0; height: 96px; padding: 8px; box-sizing: border-box; }
+  #foot input { width: 100%; font-size: 16px; padding: 8px; box-sizing: border-box; margin-bottom: 6px; }
+  #msg { font-size: 13px; color: #444; }
+  #use { width: 100%; }
+</style>
+</head>
+<body>
+<div id="bar"><input id="q" type="search" placeholder="Search a zip code or place"><button id="go">Search</button></div>
+<div id="map"></div>
+<div id="foot">
+  <input id="name" type="text" maxlength="40" placeholder="Name (optional)">
+  <button id="use" disabled>Use this place</button>
+</div>
+<script src="leaflet.js"></script>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var lat = parseFloat(params.get('lat')), lon = parseFloat(params.get('lon'));
+  var zoom = parseInt(params.get('zoom'), 10);
+  // The app always sends a start (saved place, current fix, or the middle of the map); 0,0 is never a start.
+  var have = isFinite(lat) && isFinite(lon) && !(Math.abs(lat) < 0.01 && Math.abs(lon) < 0.01);
+  if (!have) { lat = 39.5; lon = -98.35; zoom = 4; have = true; }
+  var map = L.map('map', { zoomControl: true }).setView([lat, lon], isFinite(zoom) ? zoom : 13);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+  var pin = null, picked = have ? { lat: lat, lon: lon } : null;
+  var nameBox = document.getElementById('name'), use = document.getElementById('use');
+  nameBox.value = params.get('label') || '';
+  function place(la, lo) {
+    picked = { lat: la, lon: lo };
+    if (pin) pin.setLatLng([la, lo]);
+    else pin = L.circleMarker([la, lo], { radius: 10, color: '#b00020', weight: 3, fillColor: '#b00020', fillOpacity: 0.35 }).addTo(map);
+    use.disabled = false;
+  }
+  if (have) place(lat, lon);
+  // Names come from the phone's geocoder (Android.find / Android.nameAt), with free web lookups as the
+  // fallback. A name the user typed is never overwritten. Only the newest request's answer is used.
+  var typed = false, seq = 0;
+  nameBox.addEventListener('input', function () { typed = nameBox.value.trim() !== ''; });
+  function setName(label) { if (!typed && label) nameBox.value = label; }
+  function webName(id, la, lo) {
+    fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=en&latitude=' + la + '&longitude=' + lo)
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (id === seq) setName([d.locality || d.city, d.principalSubdivision].filter(Boolean).join(', ')); })
+      .catch(function () {});
+  }
+  window.onNamed = function (id, r) {
+    if (id !== seq) return;
+    if (r && r.label) setName(r.label); else webName(id, picked.lat, picked.lon);
+  };
+  map.on('click', function (e) {
+    place(e.latlng.lat, e.latlng.lng);
+    var id = ++seq;
+    if (!typed) nameBox.value = '';
+    if (window.Android && Android.nameAt) Android.nameAt(id, e.latlng.lat, e.latlng.lng); else webName(id, e.latlng.lat, e.latlng.lng);
+  });
+  function notFound() { alert(window.Android ? Android.notFoundText() : 'No place found for that search.'); }
+  function show(r) {
+    map.setView([r.lat, r.lon], 13);
+    place(r.lat, r.lon);
+    setName(r.label);
+  }
+  function webSearch(id, q) {
+    var zip = /^\d{5}(-\d{4})?$/.test(q);
+    var url = zip ? 'https://api.zippopotam.us/us/' + q.slice(0, 5)
+      : 'https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&format=json&name=' + encodeURIComponent(q);
+    fetch(url)
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) {
+        if (id !== seq) return;
+        if (zip) {
+          var p = d.places && d.places[0];
+          if (!p) return notFound();
+          show({ lat: parseFloat(p.latitude), lon: parseFloat(p.longitude), label: p['place name'] + ', ' + p.state + ' ' + q.slice(0, 5) });
+        } else {
+          var r = d.results && d.results[0];
+          if (!r) return notFound();
+          show({ lat: r.latitude, lon: r.longitude, label: [r.name, r.admin1].filter(Boolean).join(', ') });
+        }
+      })
+      .catch(function () { if (id === seq) notFound(); });
+  }
+  window.onFound = function (id, r) {
+    if (id !== seq) return;
+    if (r) show(r); else webSearch(id, lastQuery);
+  };
+  var lastQuery = '';
+  function search() {
+    var q = document.getElementById('q').value.trim();
+    if (!q) return;
+    lastQuery = q;
+    typed = false;
+    var id = ++seq;
+    if (window.Android && Android.find) Android.find(id, q); else webSearch(id, q);
+  }
+  document.getElementById('go').addEventListener('click', search);
+  document.getElementById('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') search(); });
+  use.addEventListener('click', function () {
+    if (picked && window.Android) Android.save(picked.lat, picked.lon, nameBox.value || '');
+  });
+})();
+</script>
+</body>
+</html>

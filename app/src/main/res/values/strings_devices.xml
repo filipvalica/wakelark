@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v54: Settings, Wake word, Devices. One file so the page's words are in one place. -->
+<resources>
+    <string name="devices_row_title">Connected devices</string>
+    <string name="devices_row_summary">Mic level and noise filter for each headset, earbuds or car</string>
+    <string name="devices_title">Devices</string>
+    <string name="devices_intro">Every earbuds, car or headset that connects is listed here. Auto uses the device\'s own mic while it is connected and the phone mic when nothing is. Calibrating tests both mics, with the phone where you keep it with that device.</string>
+    <string name="devices_channel">Device setup</string>
+    <string name="devices_offer_title">Calibrate %1$s?</string>
+    <string name="devices_offer_text">This device is new and not calibrated. Open Devices, then Calibrate, when you are parked.</string>
+    <string name="devices_phone_alone">Phone alone</string>
+    <string name="devices_connected_now">Connected now</string>
+    <string name="devices_seen">First seen %1$s, last seen %2$s</string>
+    <string name="devices_not_calibrated">Not calibrated</string>
+    <string name="devices_calibrated">Calibrated %1$s</string>
+    <string name="devices_mic_line">Mic in use: %1$s (%2$s)</string>
+    <string name="devices_mic_was_silent">Its mic was silent on %1$s, so the phone mic was used. The device mic is tried again the next time it connects.</string>
+    <string name="devices_learned_gain">Learned gain: %1$s</string>
+    <string name="devices_learned_none">Learned gain: none yet</string>
+    <string name="devices_reset">Reset</string>
+    <string name="devices_reset_done">Learned gain cleared</string>
+    <string name="devices_mic_choice">Mic</string>
+    <string name="devices_mic_auto">Auto</string>
+    <string name="devices_mic_device">Device mic</string>
+    <string name="devices_mic_phone">Phone mic</string>
+    <string name="devices_filter">Road-noise filter</string>
+    <string name="devices_gain">Mic gain</string>
+    <string name="devices_calibrate">Calibrate</string>
+    <string name="devices_calibrate_connect">Connect it to calibrate</string>
+    <string name="devices_calibrate_failed">Could not start calibration</string>
+    <string name="devices_calibrate_started">Calibration started. Follow the spoken steps.</string>
+    <string name="devices_keep_screen_on">Keep phone on when charging with this device</string>
+    <string name="devices_keep_screen_on_summary">While the phone charges and this device is connected, the screen dims but does not turn off or lock. Unplugging or disconnecting ends it.</string>
+    <string name="devices_no_sleep">Keep listening when charging with this device</string>
+    <string name="devices_no_sleep_summary">While the phone charges and this device is connected, the Sleep timer does not turn voice mode off. Unplugging starts its count again.</string>
+    <string name="devices_private">Private: read messages aloud here</string>
+    <string name="devices_private_summary">Messages are read aloud only on a device marked private, such as your earbuds. On any other device, and on the phone\'s own speaker, they stay a silent notification. Switch this off for a car or speaker other people can hear.</string>
+</resources>

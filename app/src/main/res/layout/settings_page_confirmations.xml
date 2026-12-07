@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingBottom="24dp">
+    <app.wakelark.settings.SettingHeading
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/settings_head_writes"
+        app:rowInfo="@string/info_write_mode" />
+    <RadioGroup
+        android:id="@+id/radio_write_mode"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+        <RadioButton
+            android:id="@+id/radio_write_confirm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/write_mode_confirm" />
+        <TextView
+            style="@style/Settings.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp"
+            android:text="@string/write_mode_confirm_summary" />
+        <RadioButton
+            android:id="@+id/radio_write_undo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/write_mode_undo" />
+        <TextView
+            android:id="@+id/tv_write_undo_summary"
+            style="@style/Settings.Note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="32dp"
+            android:paddingEnd="0dp" />
+    </RadioGroup>
+    <app.wakelark.settings.SwitchRow
+        android:id="@+id/switch_send_without_yes"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/label_send_without_yes"
+        app:rowSummary="@string/label_send_without_yes_summary" />
+    <app.wakelark.settings.SliderRow
+        android:id="@+id/row_countdown"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:rowTitle="@string/slider_title_cancel_window"
+        app:rowSummary="@string/slider_summary_cancel_window"
+        app:sliderFrom="3"
+        app:sliderTo="10"
+        app:sliderStep="1"
+        app:sliderValue="5" />
+</LinearLayout>

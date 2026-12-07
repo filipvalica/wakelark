@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_test_card">Test card</string>
+    <string name="test_mark_pass">Pass</string>
+    <string name="test_mark_fail">Fail</string>
+    <string name="test_mark_skip">Skip</string>
+</resources>
