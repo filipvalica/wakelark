@@ -8,7 +8,10 @@ package app.wakelark.wakeword
  *
  * Two sources, newest first: the gain the last arm on this setup ended with (kept [ttlMs], then
  * forgotten, because a setup left alone for an hour is probably a different room), and the gain from a
- * guided calibration (kept until replaced). Pure, so the rules are table-tested; the engine owns one
+ * guided calibration (kept until replaced). The mic used over a reply is echo-cancelled and hears the same
+ * voice far quieter than the plain wake mic (2026-12-03: a wake at -50 dBFS over a reply, -29 dBFS idle), so
+ * the gain an over-reply arm ends with is filed apart: one shared value started most over-reply arms about
+ * 15 dB low and the next idle arm too high. Pure, so the rules are table-tested; the engine owns one
  * instance and Settings persists [dump] / [load].
  */
 class WakeGainBook(private val ttlMs: Long = TTL_MS) {
@@ -19,25 +22,32 @@ class WakeGainBook(private val ttlMs: Long = TTL_MS) {
         const val MAX_PROFILES = 12
     }
 
-    enum class Source { CARRIED, CALIBRATED, DEFAULT }
+    enum class Source { CARRIED, CARRIED_REPLY, CALIBRATED, DEFAULT }
     data class Start(val gainDb: Float, val source: Source)
 
     /** A calibration result: gain to start from, the quiet level and the median speech peak it was measured at. */
     data class Profile(val key: String, val gainDb: Float, val floorDb: Float, val speechPeakDb: Float, val atMs: Long)
 
     private val carried = HashMap<String, Pair<Float, Long>>()
+    /** The same, for arms that listened over a reply (the echo-cancelled mic). */
+    private val carriedReply = HashMap<String, Pair<Float, Long>>()
     private val profiles = LinkedHashMap<String, Profile>()
 
-    @Synchronized fun startGain(key: String, nowMs: Long): Start {
+    /**
+     * [overReply]: the arm listens over a reply. It starts from the last over-reply arm's gain; with none
+     * it falls back to the plain wake mic's values, as every arm did before the two were filed apart.
+     */
+    @Synchronized fun startGain(key: String, nowMs: Long, overReply: Boolean = false): Start {
+        if (overReply) carriedReply[key]?.let { (g, at) -> if (nowMs - at <= ttlMs) return Start(g, Source.CARRIED_REPLY) }
         carried[key]?.let { (g, at) -> if (nowMs - at <= ttlMs) return Start(g, Source.CARRIED) }
         profiles[key]?.let { return Start(it.gainDb, Source.CALIBRATED) }
         return Start(0f, Source.DEFAULT)
     }
 
     /** Called when an arm ends: [chunks] is how many 100 ms chunks the arm heard. */
-    @Synchronized fun remember(key: String, gainDb: Float, chunks: Int, nowMs: Long) {
+    @Synchronized fun remember(key: String, gainDb: Float, chunks: Int, nowMs: Long, overReply: Boolean = false) {
         if (chunks < MIN_CHUNKS || gainDb.isNaN()) return
-        carried[key] = gainDb to nowMs
+        (if (overReply) carriedReply else carried)[key] = gainDb to nowMs
     }
 
     @Synchronized fun setProfile(p: Profile) {
@@ -45,6 +55,7 @@ class WakeGainBook(private val ttlMs: Long = TTL_MS) {
         profiles[p.key] = p
         while (profiles.size > MAX_PROFILES) profiles.remove(profiles.keys.first())
         carried.remove(p.key)  // the fresh calibration beats an older carried value
+        carriedReply.remove(p.key)
     }
 
     @Synchronized fun profile(key: String): Profile? = profiles[key]
@@ -62,8 +73,8 @@ class WakeGainBook(private val ttlMs: Long = TTL_MS) {
 
     /** "Reset" on the Devices page: forgets everything learned for [id], both mics. Returns how many setups were cleared. */
     @Synchronized fun clearDevice(id: String): Int {
-        val keys = (profiles.keys + carried.keys).filter { belongs(it, id) }.toSet()
-        keys.forEach { profiles.remove(it); carried.remove(it) }
+        val keys = (profiles.keys + carried.keys + carriedReply.keys).filter { belongs(it, id) }.toSet()
+        keys.forEach { profiles.remove(it); carried.remove(it); carriedReply.remove(it) }
         return keys.size
     }
 
@@ -86,6 +97,13 @@ class WakeGainBook(private val ttlMs: Long = TTL_MS) {
         while (profiles.size > MAX_PROFILES) profiles.remove(profiles.keys.first())
     }
 
-    /** The log text for an arm: `Wake gain: phone+uconnect 6.0 dB (carried)`. */
-    fun armLine(key: String, start: Start) = "Wake gain: $key ${"%.1f".format(java.util.Locale.US, start.gainDb)} dB (${start.source.name.lowercase()})"
+    /** The log text for an arm: `Wake gain: phone+uconnect 6.0 dB (carried)`; over a reply `(carried, reply mic)` or, from the plain wake mic's value, `(carried from the wake mic, reply mic)`. */
+    fun armLine(key: String, start: Start, overReply: Boolean = false): String {
+        val src = when {
+            start.source == Source.CARRIED_REPLY -> "carried"
+            overReply && start.source == Source.CARRIED -> "carried from the wake mic"
+            else -> start.source.name.lowercase()
+        }
+        return "Wake gain: $key ${"%.1f".format(java.util.Locale.US, start.gainDb)} dB ($src${if (overReply) ", reply mic" else ""})"
+    }
 }

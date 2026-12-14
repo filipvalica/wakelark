@@ -104,7 +104,7 @@ class TestModeTest {
         assertEquals(
             "{\"build\":\"v57\",\"conversation\":\"abc-123\",\"session\":\"idle\"," +
                 "\"last_result\":\"result kind=time ok=true said=\\\"3 pm \\u00e9\\\"\",\"test_mode\":\"on\",\"run_id\":\"run-1\"," +
-                "\"voice_mode\":\"off\",\"remaining_s\":1799,\"private_speaker\":\"off\"}",
+                "\"voice_mode\":\"off\",\"remaining_s\":1799,\"private_speaker\":\"off\",\"reply_clips\":\"off\",\"plain_reply_mic\":\"off\"}",
             r.toJson(),
         )
         assertFalse(r.toJson().contains('\n'))
@@ -137,6 +137,15 @@ class TestModeTest {
         assertEquals(TestModeCommand.PrivateOn, TestModeCommand.parse("private-on", null))
         assertTrue(TestModeCommand.PrivateOn.needsTestMode)
         assertTrue(TestModeCommand.parse("private", null) is TestModeCommand.Invalid)
+    }
+
+    @Test fun wakeOverReplyExperimentsNeedTestModeAndExactWords() {
+        // The owner's yes (2026-12-09): rig-only, so only adb with test mode on can turn either one on.
+        assertEquals(TestModeCommand.ReplyClipsOn, TestModeCommand.parse(" Reply-Clips-On ", null))
+        assertEquals(TestModeCommand.PlainReplyMicOn, TestModeCommand.parse("plain-reply-mic-on", null))
+        assertTrue(TestModeCommand.ReplyClipsOn.needsTestMode)
+        assertTrue(TestModeCommand.PlainReplyMicOn.needsTestMode)
+        assertTrue(TestModeCommand.parse("plain-mic", null) is TestModeCommand.Invalid)
     }
 
     @Test fun tasksModeAndEmptySetValue() {

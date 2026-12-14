@@ -6,9 +6,9 @@ import app.wakelark.settings.SettingsManager
 import app.wakelark.util.AppLogger
 
 /**
- * Test mode for the desk test rig: a label, a run id and a readout. It changes nothing about how the app listens,
- * hears, waits or speaks. Only adb turns it on (TestModeReceiver); it lives in memory and ends after 30 minutes
- * or with the app process.
+ * Test mode for the desk test rig: a label, a run id and a readout. On its own it changes nothing about how the app
+ * listens, hears, waits or speaks; only the two wake experiments below do, and only when the rig asks for them. Only adb
+ * turns it on (TestModeReceiver); it lives in memory and ends after 30 minutes or with the app process.
  */
 object TestMode {
     private const val TAG = "TestMode"
@@ -43,12 +43,28 @@ object TestMode {
 
     fun privateOn() { if (runId() != null) { privateFlag = true; AppLogger.i(TAG, "Test mode: the speaker counts as private until test mode ends") } }
 
+    /**
+     * Wake-over-reply experiments for the rig (the owner's yes, 2026-12-09), off by default and set only by adb while test
+     * mode is on. Like private-on they are cleared when test mode comes on for a new run and when it ends, and they live
+     * in memory. [replyClips]: an arm that listened over a reply and heard no wake uploads its audio, one clip per trace
+     * line (kind `reply-miss`), so a missed phrase can be replayed through the model. [plainReplyMic]: the wake listener
+     * over a reply on the speaker uses the plain mic (VOICE_RECOGNITION) instead of the echo-cancelled one.
+     */
+    @Volatile private var replyClipsFlag = false
+    @Volatile private var plainReplyMicFlag = false
+    val replyClips: Boolean get() = replyClipsFlag && runId() != null
+    val plainReplyMic: Boolean get() = plainReplyMicFlag && runId() != null
+
+    fun replyClipsOn() { if (runId() != null) { replyClipsFlag = true; AppLogger.i(TAG, "Test mode: reply-mic misses upload their audio until test mode ends") } }
+
+    fun plainReplyMicOn() { if (runId() != null) { plainReplyMicFlag = true; AppLogger.i(TAG, "Test mode: the wake listener over a reply uses the plain mic until test mode ends") } }
+
     fun on(context: android.content.Context, runId: String) {
         app = context.applicationContext
         SettingsManager.getInstance(context).holdConversationForTest()
         // The rig renews test mode before every step (desk_loop renew_before_step): a renewal of the same run keeps
         // private-on, or the switch was gone by the next step (row 2026-11-23 15:35, private-question-read).
-        if (runId() != runId) privateFlag = false
+        if (runId() != runId) { privateFlag = false; replyClipsFlag = false; plainReplyMicFlag = false }
         state.turnOn(runId, now())
         AppLogger.i(TAG, "Test mode on run=$runId (auto-off in 30 minutes)")
         main.removeCallbacks(expiry)
@@ -64,6 +80,8 @@ object TestMode {
 
     private fun ended() {
         privateFlag = false
+        replyClipsFlag = false
+        plainReplyMicFlag = false
         app?.let { if (SettingsManager.getInstance(it).restoreConversationAfterTest()) AppLogger.i(TAG, "The owner's conversation is back") }
         changed()
     }

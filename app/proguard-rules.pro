@@ -15,6 +15,10 @@
 -keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
 -keepnames class kotlinx.coroutines.CoroutineExceptionHandler {}
 
+# sherpa-onnx (wake word): its native code reads the Kotlin config classes' fields by name over JNI,
+# and the AAR ships an empty proguard.txt, so R8 renaming them breaks the wake word in release only.
+-keep class com.k2fsa.sherpa.onnx.** { *; }
+
 # ONNX Runtime Android
 -keep class ai.onnxruntime.** { *; }
 

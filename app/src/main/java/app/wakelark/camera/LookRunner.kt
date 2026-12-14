@@ -537,6 +537,13 @@ class LookRunner(
                 is AssistantApiClient.LookResult.Failed -> { AppLogger.w(TAG, "Target look failed: ${r.code} ${r.message}"); null }
             }
         val a1 = ask(wideBytes, wide.width, wide.height, false)
+        // One line on every one-shot look, zoomed or not, so a log shows that it ran and how the wide picture was answered.
+        AppLogger.i(TAG, "Target look: ${text.length} chars asked, wide ${wide.width}x${wide.height}, ${when {
+            a1 == null -> "no answer"
+            a1.handOff -> "handed to the assistant"
+            a1.request == LookAnswer.ZOOM_TO -> "zoom asked"
+            else -> "answered"
+        }}")
         if (a1 == null) return "I took the picture but couldn't get an answer about it." to saveWide()
         if (a1.handOff) {
             val saved = saveWide()

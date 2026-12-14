@@ -10,6 +10,8 @@ package app.wakelark.testmode
  *     part (`arg` = `<image path> | <model path>` under the server's CAD folder: a /part card in the chat, as a reply would add),
  *     directive (`arg` = a phone command, e.g. `set an alarm for 7 am`: run as if a reply carried [[do: arg]]),
  *     private-on (the desk speaker counts as private for replies read aloud until test mode ends; said aloud first, v0.75),
+ *     reply-clips-on (an arm over a reply that hears no wake uploads its audio as `reply-miss` clips until test mode ends),
+ *     plain-reply-mic-on (the wake listener over a reply on the speaker uses the plain mic, not the echo-cancelled one, until test mode ends),
  *     alarm-stop (what Stop on the ring screen does, for every ringing alarm and every ring notification still posted; works with test mode off, for the rig's cleanup)
  *
  * This is only the parsing. Who may send the broadcast is decided by the manifest (the receiver demands the
@@ -29,10 +31,13 @@ sealed class TestModeCommand {
     object AlarmStop : TestModeCommand()
     data class Directive(val text: String) : TestModeCommand()
     object PrivateOn : TestModeCommand()
+    object ReplyClipsOn : TestModeCommand()
+    object PlainReplyMicOn : TestModeCommand()
     data class Invalid(val reason: String) : TestModeCommand()
 
     /** The controls change what the app is doing, so they only work while test mode is on. Off, on and state always work. */
-    val needsTestMode: Boolean get() = this is NewConversation || this is VoiceMode || this is Profile || this is SetSetting || this is Part || this is TasksMode || this is Directive || this is PrivateOn
+    val needsTestMode: Boolean get() = this is NewConversation || this is VoiceMode || this is Profile || this is SetSetting || this is Part || this is TasksMode || this is Directive || this is PrivateOn ||
+        this is ReplyClipsOn || this is PlainReplyMicOn
 
     companion object {
         const val ACTION = "app.wakelark.TEST_MODE"
@@ -55,8 +60,10 @@ sealed class TestModeCommand {
                 ?.let { Part(it[0], it.getOrNull(1)?.takeIf { m -> m.isNotEmpty() }) } ?: Invalid("part needs arg <image> | <model>")
             "alarm-stop" -> AlarmStop
             "private-on" -> PrivateOn
+            "reply-clips-on" -> ReplyClipsOn
+            "plain-reply-mic-on" -> PlainReplyMicOn
             "directive" -> arg?.trim()?.takeIf { it.isNotEmpty() }?.let { Directive(it) } ?: Invalid("directive needs arg: the phone command")
-            null, "" -> Invalid("no cmd; use on, off, new, voice-on, voice-off, state, profile, set, tasks, part, directive, private-on or alarm-stop")
+            null, "" -> Invalid("no cmd; use on, off, new, voice-on, voice-off, state, profile, set, tasks, part, directive, private-on, reply-clips-on, plain-reply-mic-on or alarm-stop")
             else -> Invalid("unknown cmd")
         }
     }

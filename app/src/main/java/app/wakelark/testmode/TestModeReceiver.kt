@@ -94,6 +94,8 @@ class TestModeReceiver : BroadcastReceiver() {
                     try { app.startForegroundService(i) } catch (e2: Exception) { return readout(app, "service not reached: ${e2.javaClass.simpleName}").toJson() }
                 }
             }
+            TestModeCommand.ReplyClipsOn -> TestMode.replyClipsOn()
+            TestModeCommand.PlainReplyMicOn -> TestMode.plainReplyMicOn()
             is TestModeCommand.AlarmStop -> {
                 val stopped = TimerManager.stopEveryRing(app)
                 AppLogger.i(TAG, "alarm ring stopped (adb): $stopped ring notification(s) cancelled run=${TestMode.runId()}")
@@ -123,6 +125,8 @@ class TestModeReceiver : BroadcastReceiver() {
             voiceMode = s.isVoiceModeEnabled(),
             remainingS = TestMode.remainingMs() / 1000,
             privateSpeaker = TestMode.privateSpeaker,
+            replyClips = TestMode.replyClips,
+            plainReplyMic = TestMode.plainReplyMic,
             error = error,
         )
     }

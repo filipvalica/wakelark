@@ -82,4 +82,45 @@ class WakeGainBookTest {
         assertEquals("Wake gain: headset+car 17.5 dB (carried)", b.armLine("headset+car", WakeGainBook.Start(17.5f, Source.CARRIED)))
         assertEquals("Wake gain: phone 0.0 dB (default)", b.armLine("phone", WakeGainBook.Start(0f, Source.DEFAULT)))
     }
+
+    @Test fun theReplyMicCarriesItsOwnGain() {
+        val b = WakeGainBook()
+        b.remember("phone", 8f, 100, t0)
+        val first = b.startGain("phone", t0 + 1_000, overReply = true)
+        assertEquals("with nothing learned over a reply it starts where the wake mic is", 8f, first.gainDb, 0f)
+        assertEquals(Source.CARRIED, first.source)
+        b.remember("phone", 23f, 100, t0 + 2_000, overReply = true)
+        val next = b.startGain("phone", t0 + 3_000, overReply = true)
+        assertEquals(23f, next.gainDb, 0f)
+        assertEquals(Source.CARRIED_REPLY, next.source)
+        assertEquals("the idle wake arm does not inherit the reply mic's gain", 8f, b.startGain("phone", t0 + 3_000).gainDb, 0f)
+        assertEquals("the Devices page shows the wake mic's value", 8f, b.learnedDb("phone")!!, 0f)
+    }
+
+    @Test fun theReplyMicGainExpiresAndFallsBack() {
+        val b = WakeGainBook(ttlMs = 60_000)
+        b.setProfile(Profile("phone", 6f, -50f, -26f, t0))
+        b.remember("phone", 23f, 100, t0, overReply = true)
+        assertEquals(Source.CARRIED_REPLY, b.startGain("phone", t0 + 30_000, overReply = true).source)
+        val later = b.startGain("phone", t0 + 120_000, overReply = true)
+        assertEquals(Source.CALIBRATED, later.source)
+        assertEquals(6f, later.gainDb, 0f)
+    }
+
+    @Test fun calibrationAndResetClearTheReplyMicGainToo() {
+        val b = WakeGainBook()
+        b.remember("headset+car", 23f, 100, t0, overReply = true)
+        b.setProfile(Profile("headset+car", 9f, -50f, -28f, t0 + 1))
+        assertEquals(Source.CALIBRATED, b.startGain("headset+car", t0 + 2, overReply = true).source)
+        b.remember("headset+car", 22f, 100, t0 + 3, overReply = true)
+        assertEquals(1, b.clearDevice("car"))
+        assertEquals(Source.DEFAULT, b.startGain("headset+car", t0 + 4, overReply = true).source)
+    }
+
+    @Test fun armLineSaysWhenItIsTheReplyMic() {
+        val b = WakeGainBook()
+        assertEquals("Wake gain: phone 23.0 dB (carried, reply mic)", b.armLine("phone", WakeGainBook.Start(23f, Source.CARRIED_REPLY), overReply = true))
+        assertEquals("Wake gain: phone 8.0 dB (carried from the wake mic, reply mic)", b.armLine("phone", WakeGainBook.Start(8f, Source.CARRIED), overReply = true))
+        assertEquals("Wake gain: phone 0.0 dB (default, reply mic)", b.armLine("phone", WakeGainBook.Start(0f, Source.DEFAULT), overReply = true))
+    }
 }

@@ -6,5 +6,5 @@ package app.wakelark.util
  * a guess (a phone can keep installing a stale cached APK).
  */
 object BuildInfo {
-    const val LABEL = "v0.85"  // Build label shown in the app and sent as x-app-version; bumped by hand for each APK.
+    const val LABEL = "v0.86"  // Build label shown in the app and sent as x-app-version; bumped by hand for each APK.
 }

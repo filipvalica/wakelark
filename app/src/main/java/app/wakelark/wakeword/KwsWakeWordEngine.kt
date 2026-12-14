@@ -252,6 +252,13 @@ class KwsWakeWordEngine(
      * phrase is heard over it. VOICE_RECOGNITION otherwise (no processing, best for the model).
      */
     @Volatile var audioSource = MediaRecorder.AudioSource.VOICE_RECOGNITION
+
+    /**
+     * Set with [audioSource] by the barge-in arm for the rig's plain-mic experiment only (test mode, plain-reply-mic-on):
+     * this arm listens over a reply on the plain mic. It is traced like an echo-cancelled reply arm, takes no burst or
+     * missed-wake capture (the mic hears the reply), and its gain is not filed, so neither gain book learns from it.
+     */
+    @Volatile var plainReplyArm = false
     @Volatile private var micTag = ""
 
     /**
@@ -457,6 +464,9 @@ class KwsWakeWordEngine(
         var armGainKey = ""
         var armGainChunks = 0
         var wakeGainDb = 0f
+        // Over a reply the mic is the echo-cancelled one: its learned gain is filed apart from the plain wake mic's.
+        val overReply = audioSource == MediaRecorder.AudioSource.VOICE_COMMUNICATION
+        val plainOverReply = plainReplyArm && audioSource == MediaRecorder.AudioSource.VOICE_RECOGNITION
         try {
             val ks = spotter(context, maxPaths(sensitivity))
             var streamKw = extraKeywords?.invoke().orEmpty()
@@ -483,9 +493,16 @@ class KwsWakeWordEngine(
             val band = VoiceBand(SAMPLE_RATE)
             // The gain starts where the last arm on this setup ended, or at the calibrated value, not at 0 dB.
             var gainKey = routeKey
-            var start = gains.startGain(gainKey, System.currentTimeMillis())
+            var start = gains.startGain(gainKey, System.currentTimeMillis(), overReply)
             val gain = WakeGain(start.gainDb)
-            AppLogger.i(TAG, gains.armLine(gainKey, start))
+            AppLogger.i(TAG, gains.armLine(gainKey, start, overReply))
+            if (plainOverReply) AppLogger.i(TAG, "Wake mic over the reply: plain mic, no echo cancelling (test mode, plain-reply-mic-on); gain from the wake mic, not filed")
+            // An over-reply arm that ends with no wake phrase says what its mic heard (ReplyMicTrace).
+            val replyTrace = if (overReply || plainOverReply) ReplyMicTrace(gain.gainDb) else null
+            // The rig's reply-clips-on: the audio of each trace line, so a missed phrase can be replayed through the model.
+            val replyClips = if (replyTrace != null && app.wakelark.testmode.TestMode.replyClips) app.wakelark.diag.KwsWakeClipBuffer(ReplyMicTrace.WINDOW_S) else null
+            val clipMeta = { line: String -> "${line.substringBefore(", peak@gain")}, ${Regex("seconds [0-9]+-[0-9]+").find(line)?.value ?: "seconds -"}, route=$routeKey, mic=$micTag, ${if (plainOverReply) "plain" else "echo-cancelled"}" }
+            var wakeHeard = false
             wakeGainDb = gain.gainDb
             var gainChunks = 0
             val bursts = SpeechBursts()
@@ -518,12 +535,12 @@ class KwsWakeWordEngine(
                     // The recorder moved to another mic (earbuds to phone after a conversation): that setup's gain, not this one's.
                     routeKeyChanged = false
                     if (routeKey != gainKey) {
-                        gains.remember(gainKey, gain.gainDb, gainChunks, System.currentTimeMillis())
+                        if (!plainOverReply) gains.remember(gainKey, gain.gainDb, gainChunks, System.currentTimeMillis(), overReply)
                         gainKey = routeKey
-                        start = gains.startGain(gainKey, System.currentTimeMillis())
+                        start = gains.startGain(gainKey, System.currentTimeMillis(), overReply)
                         gain.reset(start.gainDb)
                         gainChunks = 0
-                        AppLogger.i(TAG, gains.armLine(gainKey, start))
+                        AppLogger.i(TAG, gains.armLine(gainKey, start, overReply))
                         // That device's own mic gain, filter and talk-over thresholds, and a fresh noise reading.
                         refreshDevice()
                         talkOver = TalkOverGate(tuning.minDb, tuning.aboveFloorDb)
@@ -569,12 +586,18 @@ class KwsWakeWordEngine(
                     clipRing = app.wakelark.diag.KwsWakeClipBuffer()
                 }
                 clipRing?.add(pcm, n)
+                replyClips?.add(pcm, n)
                 val now = System.currentTimeMillis()
                 // The silent device mic guard: fed before the dead-mic skip, because digital silence is what it looks for.
                 val guardType = routedType
                 val guardWatching = WakeMicChoice.isDeviceMic(guardType) && (guardType != WakeMicChoice.TYPE_BLUETOOTH_SCO || linkUp())
                 if (micGuard.add(chunkDb, guardWatching, now) == MicGuard.Verdict.SILENT) {
                     micSilentFound(rec!!, micGuard)
+                }
+                // Fed before the dead-mic skip, so the trace's seconds stay wall-clock seconds.
+                replyTrace?.add(chunkDb, gain.gainDb, routeKey)?.let { line ->
+                    AppLogger.i(TAG, line)
+                    replyClips?.let { app.wakelark.diag.WakeClips.post(it.snapshot(), "reply-miss", clipMeta(line), rigTest = true); it.clear() }
                 }
                 when (dead.add(sum == 0.0, now)) {
                     DeadMic.Verdict.SKIP -> continue
@@ -609,7 +632,7 @@ class KwsWakeWordEngine(
                 wakeGainDb = gain.gainDb
                 // Speech bursts for the missed-wake capture and the calibration: only from the plain wake mic, where a burst
                 // is the user (over a reply the mic hears the reply).
-                if (audioSource == MediaRecorder.AudioSource.VOICE_RECOGNITION && onSpeech == null) {
+                if (audioSource == MediaRecorder.AudioSource.VOICE_RECOGNITION && onSpeech == null && !plainOverReply) {
                     bursts.add(readCount, bandDb, chunkDb)?.let { miss.onBurst(it, readCount) }
                 }
                 val calibrating = calibration
@@ -699,10 +722,10 @@ class KwsWakeWordEngine(
                 }
                 clipRing?.let {
                     val snap = it.snapshot()
-                    val settings = "${level.recent()}, paths=${maxPaths(sensitivity)}, gain=$micGain, wakegain=${"%.1f".format(gain.gainDb)}, route=$routeKey, filter=$cleanup, mic=$micTag, out=${app.wakelark.diag.WakeClips.outputs(context)}"
-                    app.wakelark.diag.WakeClips.post(snap, if (audioSource == MediaRecorder.AudioSource.VOICE_RECOGNITION) "wake" else "wake-over-reply", settings)
+                    val settings = "${level.recent()}, paths=${maxPaths(sensitivity)}, gain=$micGain, wakegain=${"%.1f".format(gain.gainDb)}, route=$routeKey, filter=$cleanup, mic=$micTag${if (plainOverReply) " plain-reply-mic" else ""}, out=${app.wakelark.diag.WakeClips.outputs(context)}"
+                    app.wakelark.diag.WakeClips.post(snap, if (audioSource == MediaRecorder.AudioSource.VOICE_RECOGNITION && !plainOverReply) "wake" else "wake-over-reply", settings)
                     // Earlier speech bursts in the last 15 s are probably the same phrase said before and missed.
-                    if (audioSource == MediaRecorder.AudioSource.VOICE_RECOGNITION && onSpeech == null) {
+                    if (audioSource == MediaRecorder.AudioSource.VOICE_RECOGNITION && onSpeech == null && !plainOverReply) {
                         for (b in miss.onDetection(readCount, bursts.inBurst)) {
                             val r = miss.slice(b, readCount, snap.size, CHUNK) ?: continue
                             val after = (readCount - b.endChunk) * app.wakelark.diag.MissCapture.CHUNK_MS / 1000f
@@ -711,6 +734,7 @@ class KwsWakeWordEngine(
                         }
                     }
                 }
+                wakeHeard = true
                 if (arm.live(gen)) running = false
                 mainHandler.post {
                     if (arm.live(gen)) {
@@ -718,6 +742,10 @@ class KwsWakeWordEngine(
                         onDetected?.invoke()
                     }
                 }
+            }
+            if (!wakeHeard) replyTrace?.line(routeKey)?.let { line ->
+                AppLogger.i(TAG, line)
+                replyClips?.let { app.wakelark.diag.WakeClips.post(it.snapshot(), "reply-miss", clipMeta(line), rigTest = true) }
             }
         } catch (e: Throwable) {
             AppLogger.e(TAG, "wake listener failed", e)
@@ -730,7 +758,7 @@ class KwsWakeWordEngine(
             }
         } finally {
             // The gain this arm learned is where the next arm on the same setup starts.
-            if (armGainKey.isNotEmpty()) gains.remember(armGainKey, wakeGainDb, armGainChunks, System.currentTimeMillis())
+            if (armGainKey.isNotEmpty() && !plainOverReply) gains.remember(armGainKey, wakeGainDb, armGainChunks, System.currentTimeMillis(), overReply)
             // The status belongs to the live arm; a stopped loop that a restart has outlived must not blank it.
             if (arm.live(gen)) LiveStatus.clearListener()
             try { rec?.stop() } catch (_: Exception) { }

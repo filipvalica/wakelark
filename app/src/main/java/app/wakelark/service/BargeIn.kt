@@ -85,7 +85,10 @@ class BargeIn(private val context: Context, private val conv: Conversation, priv
             if (!conv.bargeInArmed || kws.isListening) return@postDelayed
             // Echo cancelling only on the speaker: with earbuds or a car the voice is not in
             // the mic, and the wake model was tuned on unprocessed audio.
-            kws.audioSource = if (ConversationAudio.holding) android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION
+            // The rig's plain-mic experiment (test mode, plain-reply-mic-on): the speaker case on the plain mic.
+            val plain = !ConversationAudio.holding && app.wakelark.testmode.TestMode.plainReplyMic
+            kws.plainReplyArm = plain
+            kws.audioSource = if (ConversationAudio.holding || plain) android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION
                 else android.media.MediaRecorder.AudioSource.VOICE_COMMUNICATION
             // Talking over him: earbuds or a car only (on the speaker his own voice is too loud
             // in the mic for a level test), and only over real replies: over "Read it?" a quick
@@ -107,6 +110,7 @@ class BargeIn(private val context: Context, private val conv: Conversation, priv
                     conv.bargeInArmed = false
                     conv.bargeInForThinking = false
                     kws.audioSource = android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION
+                    kws.plainReplyArm = false
                 },
             )
             AppLogger.i(TAG, "Barge-in armed (talk-over ${if (kws.onSpeech != null) "on" else "off"})")
@@ -121,6 +125,7 @@ class BargeIn(private val context: Context, private val conv: Conversation, priv
         val kws = wakeWordEngine as? KwsWakeWordEngine ?: return
         try { kws.stop() } catch (_: Exception) { }
         kws.audioSource = android.media.MediaRecorder.AudioSource.VOICE_RECOGNITION
+        kws.plainReplyArm = false
     }
 
     companion object {

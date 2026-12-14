@@ -71,3 +71,20 @@ def test_a_rig_run_keeps_wake_clips_out_of_the_real_index(br, server, known_sess
     assert status == 200 and json.loads(body)["file"] is None
     assert not (br.WAKE_CLIP_DIR / "index.jsonl").exists()
     assert (br.WAKE_CLIP_DIR / "test-clips.jsonl").exists()
+
+
+def test_a_rig_reply_miss_clip_is_kept_apart_from_real_voices(br, server, known_session):
+    pcm = b"\x00\x01" * 16000
+    status, body, _ = server.request("POST", "/v1/wakeclip", raw=pcm, headers={**rig(), "x-clip-kind": "reply-miss", "x-clip-meta": "seconds 1-20"})
+    name = json.loads(body)["file"]
+    assert status == 200 and name.startswith("test/") and name.endswith("_reply-miss.wav")
+    import wave
+    with wave.open(str(br.WAKE_CLIP_DIR / name)) as w:
+        assert w.getframerate() == 16000 and w.getnframes() == 16000
+    assert not (br.WAKE_CLIP_DIR / "index.jsonl").exists()          # never joins the real voices
+    line = json.loads((br.WAKE_CLIP_DIR / "test-clips.jsonl").read_text().splitlines()[-1])
+    assert line["file"] == name and line["meta"] == "seconds 1-20"
+    stale = br.WAKE_CLIP_DIR / "test" / "2000-01-01"
+    stale.mkdir()
+    server.request("POST", "/v1/wakeclip", raw=pcm, headers={**rig(), "x-clip-kind": "reply-miss"})
+    assert not stale.exists()                                        # rig clips are pruned like real ones

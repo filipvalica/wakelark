@@ -14,6 +14,9 @@ data class TestModeReadout(
     val remainingS: Long,
     /** private-on is in force (the rig checks it survives the renewal before each step). */
     val privateSpeaker: Boolean = false,
+    /** The wake-over-reply experiments (reply-clips-on, plain-reply-mic-on) are in force. */
+    val replyClips: Boolean = false,
+    val plainReplyMic: Boolean = false,
     val error: String? = null,
 ) {
     /** One line, ASCII only, keys in a fixed order: the rig parses it with any JSON reader. */
@@ -28,6 +31,8 @@ data class TestModeReadout(
             "voice_mode" to q(if (voiceMode) "on" else "off"),
             "remaining_s" to remainingS.toString(),
             "private_speaker" to q(if (privateSpeaker) "on" else "off"),
+            "reply_clips" to q(if (replyClips) "on" else "off"),
+            "plain_reply_mic" to q(if (plainReplyMic) "on" else "off"),
         )
         if (error != null) parts += "error" to q(error)
         return parts.joinToString(",", "{", "}") { (k, v) -> "\"$k\":$v" }

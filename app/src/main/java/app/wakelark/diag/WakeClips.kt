@@ -43,9 +43,17 @@ object WakeClips {
             .map { it.productName.toString() }.distinct().joinToString("+").ifEmpty { "none" }
     }
 
-    fun post(pcm: ShortArray, kind: String, meta: String) {
+    /**
+     * [rigTest]: a test-mode clip the rig asked for (reply-clips-on); it goes even with "Save wake audio" off, but only
+     * while test mode is still on, since the bridge keeps it out of the real clips by the run header alone.
+     */
+    fun post(pcm: ShortArray, kind: String, meta: String, rigTest: Boolean = false) {
         val url = baseUrl
-        if (!enabled || url.isBlank() || pcm.isEmpty()) return
+        // Read once: the header below must carry the same run this check saw. A rig clip with no run is dropped,
+        // even with "Save wake audio" on, so it can never be filed with the real voices.
+        val run = app.wakelark.testmode.TestMode.runId()
+        if (rigTest && run == null) return
+        if (!(enabled || rigTest) || url.isBlank() || pcm.isEmpty()) return
         val bytes = ByteBuffer.allocate(pcm.size * 2).order(ByteOrder.LITTLE_ENDIAN).apply { asShortBuffer().put(pcm) }.array()
         val request = Request.Builder()
             .url("${url.trimEnd('/')}/v1/wakeclip")
@@ -54,7 +62,7 @@ object WakeClips {
             .header("x-clip-meta", meta.replace(Regex("[^\\x20-\\x7e]"), "?").take(300))  // headers must be ASCII
             .post(bytes.toRequestBody("application/octet-stream".toMediaType()))
             .also { val t = token; if (t.isNotBlank()) it.addHeader("Authorization", "Bearer $t") }
-            .also { b -> app.wakelark.testmode.TestMode.runId()?.let { run -> b.header(app.wakelark.testmode.TestModeHeader.HEADER, run); AppLogger.i("WakeClips", "clip labelled test run=$run") } }
+            .also { b -> run?.let { b.header(app.wakelark.testmode.TestModeHeader.HEADER, it); AppLogger.i("WakeClips", "clip labelled test run=$it") } }
             .build()
         client.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) { AppLogger.w("WakeClips", "clip upload failed: ${e.message}") }
@@ -63,10 +71,10 @@ object WakeClips {
     }
 }
 
-/** A ring of the last [SECONDS] seconds of 16 kHz mic audio, as heard before any gain or filter. */
-class KwsWakeClipBuffer {
+/** A ring of the last [seconds] seconds of 16 kHz mic audio, as heard before any gain or filter. */
+class KwsWakeClipBuffer(seconds: Int = SECONDS) {
     companion object { const val SECONDS = 12 }
-    private val ring = ShortArray(16_000 * SECONDS)
+    private val ring = ShortArray(16_000 * seconds)
     private var pos = 0
     private var filled = false
 
@@ -77,6 +85,9 @@ class KwsWakeClipBuffer {
             if (++pos == ring.size) { pos = 0; filled = true }
         }
     }
+
+    /** Empties the ring, so the next snapshot holds only what came after. */
+    @Synchronized fun clear() { pos = 0; filled = false }
 
     /** Oldest first. */
     @Synchronized fun snapshot(): ShortArray =

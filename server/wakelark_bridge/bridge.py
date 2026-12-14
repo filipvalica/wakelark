@@ -1063,15 +1063,31 @@ class Handler(BaseHTTPRequestHandler):
         pcm = self.rfile.read(n)
         meta = {"phone_ts": (self.headers.get("x-clip-ts") or "")[:20], "meta": (self.headers.get("x-clip-meta") or "")[:300],
                 "seconds": round(len(pcm) / 32000, 2)}
+        kind = re.sub(r"[^a-z-]", "", (self.headers.get("x-clip-kind") or "wake").lower())[:20] or "wake"
         if current_test_run():
             # A rig clip (the rig plays clips through a speaker): never filed with real voices. One line in
-            # test-clips.jsonl says it arrived.
+            # test-clips.jsonl says it arrived. A reply-miss clip (the rig's reply-clips-on) is also kept,
+            # under test/<date>/, so the missed phrase can be replayed through the wake model.
             WAKE_CLIP_DIR.mkdir(parents=True, exist_ok=True)
+            name = None
+            if kind == "reply-miss":
+                now = datetime.now()
+                day = WAKE_CLIP_DIR / "test" / now.strftime("%Y-%m-%d")
+                day.mkdir(parents=True, exist_ok=True)
+                name = f"test/{day.name}/{now.strftime('%H%M%S')}_{uuid.uuid4().hex[:4]}_{current_test_run()}_{kind}.wav"
+                with wave.open(str(WAKE_CLIP_DIR / name), "wb") as w:
+                    w.setnchannels(1)
+                    w.setsampwidth(2)
+                    w.setframerate(16000)
+                    w.writeframes(pcm)
+                cutoff = (now - timedelta(days=CFG.retention_days)).strftime("%Y-%m-%d")
+                for old in day.parent.iterdir():
+                    if old.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", old.name) and old.name < cutoff:
+                        shutil.rmtree(old, ignore_errors=True)
             _append_jsonl(WAKE_CLIP_DIR / "test-clips.jsonl", {
                 "ts": datetime.now().isoformat(timespec="seconds"), "test_run": current_test_run(),
-                "kind": (self.headers.get("x-clip-kind") or "wake")[:20], **meta})
-            return self._json(200, {"ok": True, "file": None})
-        kind = re.sub(r"[^a-z-]", "", (self.headers.get("x-clip-kind") or "wake").lower())[:20] or "wake"
+                "kind": (self.headers.get("x-clip-kind") or "wake")[:20], **({"file": name} if name else {}), **meta})
+            return self._json(200, {"ok": True, "file": name})
         now = datetime.now()
         day = WAKE_CLIP_DIR / now.strftime("%Y-%m-%d")
         day.mkdir(parents=True, exist_ok=True)

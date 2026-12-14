@@ -22,8 +22,8 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         minSdk = 26
         targetSdk = 34
-        versionCode = 25
-        versionName = "0.85"
+        versionCode = 26
+        versionName = "0.86"
 
         // Install-specific defaults live in the gitignored local.properties, so a clean
         // checkout builds an app with no server address and diagnostics upload off:
