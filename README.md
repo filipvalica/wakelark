@@ -1,8 +1,12 @@
 # Wakelark
 
-A hands-free voice client for Android that talks to an AI assistant running on your own server. The phone does the listening and the speaking; the server does the thinking. It is built for conversations while your hands are busy: in the workshop, in the car, on a job site.
+A hands-free Android voice client for Claude Code. A Python bridge in `server/` keeps one long-lived `claude -p` process per conversation (stream-json in and out), started in a working directory you choose, so the agent has your repo, files, CLAUDE.md and skills. The phone handles all the audio: on-device wake word (sherpa-onnx keyword spotting), speech-to-text through Android's SpeechRecognizer, and replies through Android TTS. Only text crosses the network, over HTTP on your LAN or a tailnet, so a weak cell signal is enough.
 
-Source only for now.
+The default model is Haiku (`WAKELARK_MODEL`), which keeps long voice sessions from eating into a Claude subscription's usage limits; photo questions go to Sonnet. I built it for when my hands are busy: the workshop, the car, a job site.
+
+Other agent CLIs (OpenAI's Codex CLI, Google's Gemini CLI) aren't supported yet. The bridge would need an adapter for each and I haven't written one since I only use Claude Code.
+
+Download the signed APK from [Releases](https://github.com/filipvalica/wakelark/releases), or build it from source (Quick start, below).
 
 ## Read this first
 
@@ -11,18 +15,18 @@ You must run your own server. Wakelark has none. Use `server/` in this repo with
 ## What it does
 
 - **Wake word, then conversation.** Say the wake phrase, talk, and hear the reply in your earbuds.
-- **Your assistant's name.** The assistant is called Isaac by default, so the wake phrase is "Hey Isaac". Change the name in Settings, Assistant & server (or during setup) and the wake phrase follows: "Hey <name>". "Hey Isaac" was tuned on real recordings, so a new name can wake less reliably at first; the wake test in Settings shows how well it works.
+- **Assistant name.** The assistant is called Isaac by default, so the wake phrase is "Hey Isaac". Change the name in Settings, Assistant & server (or during setup) and the wake phrase follows: "Hey <name>". "Hey Isaac" was tuned on real recordings, so a new name can wake less reliably at first; the wake test in Settings shows how well it works.
 - **Waits for you to finish.** Waits a moment after you stop talking before it sends (adjustable under Settings, Conversation). "Over over" sends at once.
 - **Spoken status cues** ("Listening", "Thinking") or tones, your choice.
-- **Photos.** Attach or share a photo, then ask about it by voice.
-- **Text messages, handled on the phone.** Read aloud and answered by voice, sent only after a spoken yes.
-- **Typing works too.** The chat screen doubles as a normal text chat.
-
-Speech recognition and speech synthesis use the phone's own Google STT and Android TTS engines, so there is no audio streaming and nothing to host for speech.
+- **Photos.** Have it take a photo by voice, or attach one, then ask about it.
+- **Text messages, handled on the phone.** Read aloud and answered by voice, sent only after a voice confirmation.
+- **Typing.** The chat screen doubles as a normal text chat.
+- **Timers, alarms and a stopwatch, handled on the phone.** "Set a timer for twenty minutes for the caulk", "wake me up at 6", "start the stopwatch", "lap". A finished timer is spoken, then rings until you answer it.
+- **Alerts from your server.** A cron job, a backup script or Claude Code itself can send the phone a short alert. It's read aloud on a private headset or in the car, and the last week is on the Alerts screen. Setup: [server/README.md](server/README.md#alerts-optional).
 
 ## What the assistant can see
 
-The phone sends your server a small state document, and the assistant reads it when a request needs it. Settings, Privacy, controls it. On by default: what the phone did (the command name, the first words you said and the time, for "did you open it?"), which alarms and timers are set, and which settings are on (never the server address or token). Alerts from your server are always included. Off by default: contacts and messages. Location is not shared until you choose a mode.
+The phone sends your server a small state document, and Claude Code reads it when a request needs it. Settings, Privacy, controls it. On by default: what the phone did (the command name, the first words you said and the time, for "did you open it?"), which alarms and timers are set, and which settings are on (never the server address or token). Alerts from your server are always included. Off by default: contacts and messages. Location is not shared until you choose a mode.
 
 ## Quick start
 
@@ -50,8 +54,8 @@ Tuning lives in Settings: reply window, send wait, mic gain, wake-word sensitivi
 
 ## Tested on
 
-- Google Pixel 2, Android 11.
-- Samsung Galaxy S23.
+- Google Pixel 2, Android 11, with Claude Code.
+- Samsung Galaxy S23, Android 17, with Claude Code.
 - The Android emulator.
 
 ## Get help
