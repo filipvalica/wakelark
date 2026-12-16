@@ -8,6 +8,12 @@ Other agent CLIs (OpenAI's Codex CLI, Google's Gemini CLI) aren't supported yet.
 
 Download the signed APK from [Releases](https://github.com/filipvalica/wakelark/releases), or build it from source (Quick start, below).
 
+## What it looks like
+
+<img src="docs/images/chat.png" alt="Wakelark chat: a question about a scanned mower service quote, and the reply that names two items to skip and lists cheaper parts" width="420">
+
+<img src="docs/images/menu.png" alt="Wakelark side menu: Chat, Alerts, Alarms and timers, Camera, Skills, Tasks, Settings, Help" width="220"> <img src="docs/images/settings.png" alt="Wakelark settings: permissions, assistant and server, wake word, conversation, sounds and voice, messages, phone commands" width="220"> <img src="docs/images/conversation.png" alt="Wakelark conversation settings: three patience levels with the exact pause lengths, and four ways to interrupt a reply" width="220">
+
 ## Read this first
 
 You must run your own server. Wakelark has none. Use `server/` in this repo with Claude Code, or any backend that speaks the same `POST /v1/responses` API, reachable from the phone over your LAN or a tailnet. Cleartext HTTP is allowed so the app can reach it there; keep the server off the public internet. Setup and security notes: [server/README.md](server/README.md).
